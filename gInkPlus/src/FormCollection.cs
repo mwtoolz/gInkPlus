@@ -457,6 +457,7 @@ namespace gInkPlus
 
                 IC.Ink.DeleteStroke(e.Stroke);
                 SkipNextUndoSnapshot = true;
+                Debug.WriteLine("IC_Stroke - Setting SkipNextUndoSnapshot to true!");
                 return;
             }
 
@@ -590,6 +591,9 @@ namespace gInkPlus
                         Root.EditingTextObject = null;
                         // Save Undo snapshot (ink + text)
                         SaveUndoStrokes();
+                        // Reset this since MouseUp event is not run for committing text event
+                        Debug.WriteLine("IC_MouseDown- Text committed event - Setting SkipNextUndoSnapshot to false!");
+                        SkipNextUndoSnapshot = false;
 
                         // Redraw the canvas, including the newly committed text
                         Root.FormDisplay.ClearCanvus();
@@ -745,6 +749,12 @@ namespace gInkPlus
 		private void IC_MouseUp(object sender, CancelMouseEventArgs e)
 		{
             // Added by mwtoolz- Shape tools
+            // Capture and reset the flag for this mouse action.
+            bool skipThisUndoSnapshot = SkipNextUndoSnapshot;
+            SkipNextUndoSnapshot = false;
+            Debug.WriteLine($"IC_MouseUp: skipThisUndoSnapshot = {skipThisUndoSnapshot}");
+            Debug.WriteLine("IC_MouseUp: Setting SkipNextUndoSnapshot to false!");
+
             // ===== LINE / DOTTED LINE / ARROW LINE TOOL - CREATE FINAL STROKE =====
             if ((Root.LineMode || Root.DottedLineMode || Root.ArrowLineMode) &&
                 Root.FormDisplay.IsDrawingLine)
@@ -787,10 +797,9 @@ namespace gInkPlus
 
                 // 3. Save undo history and refresh display
                 
-                if (SkipNextUndoSnapshot)
+                if (skipThisUndoSnapshot)
                 {
                     Debug.WriteLine($"SKIPPING SaveUndoStrokes in: IC_MouseUp- Line, Dotted, Arrow");
-                    SkipNextUndoSnapshot = false;
                 }
                 else
                 {
@@ -869,10 +878,9 @@ namespace gInkPlus
 
                 // 6. Save to undo history and refresh the display cleanly
                 
-                if (SkipNextUndoSnapshot)
+                if (skipThisUndoSnapshot)
                 {
                     Debug.WriteLine($"SKIPPING SaveUndoStrokes in: IC_MouseUp- Rect, RectFilled");
-                    SkipNextUndoSnapshot = false;
                 }
                 else
                 {
@@ -980,11 +988,9 @@ namespace gInkPlus
 
                 // 7. Save undo history and refresh display
                 
-                if (SkipNextUndoSnapshot)
+                if (skipThisUndoSnapshot)
                 {
                     Debug.WriteLine($"SKIPPING SaveUndoStrokes in: IC_MouseUp- Oval, OvalFilled");
-                    // Reset boolean
-                    SkipNextUndoSnapshot = false;
                 }
                 else
                 {
