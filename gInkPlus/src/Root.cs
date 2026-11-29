@@ -305,6 +305,7 @@ namespace gInkPlus
 				UndoStrokes = new Ink[UndoHistoryLimit];
 				UndoStrokes[0] = FormCollection.IC.Ink.Clone();
 
+				// Addedd by mwtoolz- Text tool; Undo
                 UndoTexts = new List<TextObject>[UndoHistoryLimit];
                 UndoTexts[0] = CloneTextObjects(TextObjects);
 
@@ -314,7 +315,7 @@ namespace gInkPlus
 		}
 
         // Added by mwtoolz- Text Undo
-        private List<TextObject> CloneTextObjects(List<TextObject> source)
+        public List<TextObject> CloneTextObjects(List<TextObject> source)
         {
             List<TextObject> copy = new List<TextObject>();
 

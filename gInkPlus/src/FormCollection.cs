@@ -512,8 +512,13 @@ namespace gInkPlus
             //debug
             Debug.WriteLine($"Saved snapshot stroke count: {Root.UndoStrokes[Root.UndoP].Strokes.Count}");
 
-            // Additional text tool snapshot
+            // Added by mwtoolz- text tool undo
+			// Save text objects snapshot
+            Root.UndoTexts[Root.UndoP] =
+                Root.CloneTextObjects(Root.TextObjects);
 
+            Debug.WriteLine(
+                $"Saved text snapshot count: {Root.UndoTexts[Root.UndoP].Count}");
 
         }
 
