@@ -489,7 +489,7 @@ namespace gInkPlus
             //debug
             Debug.WriteLine("--------------------------------");
             Debug.WriteLine("SaveUndoStrokes()");
-            Debug.WriteLine($"Ink stroke count: {IC.Ink.Strokes.Count}");
+            if (IC.Ink.Strokes != null) Debug.WriteLine($"Ink stroke count: {IC.Ink.Strokes.Count}");
             Debug.WriteLine($"Undo pointer: {Root.UndoP}");
             Debug.WriteLine($"Undo depth: {Root.UndoDepth}");
 
@@ -588,9 +588,10 @@ namespace gInkPlus
                         }
 
                         Root.EditingTextObject = null;
+                        // Save Undo snapshot (ink + text)
+                        SaveUndoStrokes();
 
                         // Redraw the canvas, including the newly committed text
-
                         Root.FormDisplay.ClearCanvus();
                         Root.FormDisplay.DrawStrokes();
                         Root.FormDisplay.DrawButtons(false);

@@ -382,9 +382,20 @@ namespace gInkPlus
 			RedoDepth++;
 			FormCollection.IC.Ink.DeleteStrokes();
 			if (UndoStrokes[UndoP].Strokes.Count > 0)
-				FormCollection.IC.Ink.AddStrokesAtRectangle(UndoStrokes[UndoP].Strokes, UndoStrokes[UndoP].Strokes.GetBoundingBox());
+				FormCollection.IC.Ink.AddStrokesAtRectangle(
+					UndoStrokes[UndoP].Strokes,
+					UndoStrokes[UndoP].Strokes.GetBoundingBox());
 
-			FormDisplay.ClearCanvus();
+            // Added by mwtoolz- Text tool; Undo
+            // Restore text objects
+            TextObjects.Clear();
+
+            if (UndoTexts[UndoP] != null)
+            {
+                TextObjects.AddRange(CloneTextObjects(UndoTexts[UndoP]));
+            }
+
+            FormDisplay.ClearCanvus();
 			FormDisplay.DrawStrokes();
 			FormDisplay.DrawButtons(true);
 			FormDisplay.UpdateFormDisplay(true);
