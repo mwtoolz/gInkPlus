@@ -486,11 +486,21 @@ namespace gInkPlus
 
         private void SaveUndoStrokes()
 		{
-
             //debug
             Debug.WriteLine("--------------------------------");
             Debug.WriteLine("SaveUndoStrokes()");
-            if (IC.Ink.Strokes != null) Debug.WriteLine($"Ink stroke count: {IC.Ink.Strokes.Count}");
+
+            if (IC?.Ink?.Strokes == null)
+            {
+                Debug.WriteLine("**IC** or IC.Ink or Strokes was null.");
+                // return;
+            }
+			else
+			{
+                Debug.WriteLine($"Ink stroke count: {IC.Ink.Strokes.Count}");
+            }
+            Debug.WriteLine("--------------------------------");
+
             Debug.WriteLine($"Undo pointer: {Root.UndoP}");
             Debug.WriteLine($"Undo depth: {Root.UndoDepth}");
 
@@ -590,6 +600,7 @@ namespace gInkPlus
 
                         Root.EditingTextObject = null;
                         // Save Undo snapshot (ink + text)
+                        Debug.WriteLine($"SaveUndoStrokes called by: IC_MouseDown");
                         SaveUndoStrokes();
                         // Reset this since MouseUp event is not run for committing text event
                         Debug.WriteLine("IC_MouseDown- Text committed event - Setting SkipNextUndoSnapshot to false!");

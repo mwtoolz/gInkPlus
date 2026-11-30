@@ -401,7 +401,34 @@ namespace gInkPlus
 			FormDisplay.UpdateFormDisplay(true);
 		}
 
-		public void Pan(int x, int y)
+        public void RedoInk()
+        {
+            if (RedoDepth <= 0)
+                return;
+
+            UndoDepth++;
+            RedoDepth--;
+            UndoP++;
+            if (UndoP >= UndoStrokes.GetLength(0))
+                UndoP = 0;
+            FormCollection.IC.Ink.DeleteStrokes();
+            if (UndoStrokes[UndoP].Strokes.Count > 0)
+                FormCollection.IC.Ink.AddStrokesAtRectangle(UndoStrokes[UndoP].Strokes, UndoStrokes[UndoP].Strokes.GetBoundingBox());
+
+            // Added by mwtoolz- Text tool; Undo
+            // Restore text objects
+            TextObjects.Clear();
+
+            if (UndoTexts[UndoP] != null)
+                TextObjects.AddRange(CloneTextObjects(UndoTexts[UndoP]));
+
+            FormDisplay.ClearCanvus();
+            FormDisplay.DrawStrokes();
+            FormDisplay.DrawButtons(true);
+            FormDisplay.UpdateFormDisplay(true);
+        }
+
+        public void Pan(int x, int y)
 		{
 			if (x == 0 && y == 0)
 				return;
@@ -423,26 +450,6 @@ namespace gInkPlus
 				FormCollection.btInkVisible.Image = FormCollection.image_visible_not;
 
             FormDisplay.ClearCanvus();
-			FormDisplay.DrawStrokes();
-			FormDisplay.DrawButtons(true);
-			FormDisplay.UpdateFormDisplay(true);
-		}
-
-		public void RedoInk()
-		{
-			if (RedoDepth <= 0)
-				return;
-
-			UndoDepth++;
-			RedoDepth--;
-			UndoP++;
-			if (UndoP >= UndoStrokes.GetLength(0))
-				UndoP = 0;
-			FormCollection.IC.Ink.DeleteStrokes();
-			if (UndoStrokes[UndoP].Strokes.Count > 0)
-				FormCollection.IC.Ink.AddStrokesAtRectangle(UndoStrokes[UndoP].Strokes, UndoStrokes[UndoP].Strokes.GetBoundingBox());
-
-			FormDisplay.ClearCanvus();
 			FormDisplay.DrawStrokes();
 			FormDisplay.DrawButtons(true);
 			FormDisplay.UpdateFormDisplay(true);
