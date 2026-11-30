@@ -355,14 +355,17 @@ namespace gInkPlus
 
 		public void ClearInk()
 		{
-			FormCollection.IC.Ink.DeleteStrokes();
-			FormDisplay.ClearCanvus();
+
+            Debug.WriteLine($"Running ClearInk()...");
+
+            FormCollection.IC.Ink.DeleteStrokes();
+
+            // Added by mwtoolz- text tool; Clear text inputs
+            TextObjects.Clear();
+
+            FormDisplay.ClearCanvus();
 			FormDisplay.DrawButtons(true);
 			FormDisplay.UpdateFormDisplay(true);
-
-			// Added by mwtoolz- text tool; Clear text inputs
-			// TextOjects.Clear();
-
 		}
 
 		public void ShowBalloonSnapshot()

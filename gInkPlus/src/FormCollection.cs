@@ -493,7 +493,7 @@ namespace gInkPlus
             if (IC?.Ink?.Strokes == null)
             {
                 Debug.WriteLine("**IC** or IC.Ink or Strokes was null.");
-                // return;
+                return;
             }
 			else
 			{
@@ -2193,10 +2193,13 @@ namespace gInkPlus
 				return;
 			}
 
-			Root.ClearInk();
+            Root.ClearInk();
+
+			// Save the clearInk
             Debug.WriteLine($"SaveUndoStrokes called by: btClear_Click");
             SaveUndoStrokes();
-		}
+
+        }
 
 		private void btUndo_Click(object sender, EventArgs e)
 		{
