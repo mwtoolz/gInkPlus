@@ -436,9 +436,34 @@ namespace gInkPlus
 			if (x == 0 && y == 0)
 				return;
 
+			// Move ink strokes
 			FormCollection.IC.Ink.Strokes.Move(x, y);
 
-			FormDisplay.ClearCanvus();
+            // Added by mwtoolz- Text tool;
+            // Move text objects using pixel displacement
+
+            // Convert Ink Space displacement to pixel displacement
+            Point origin = new Point(0, 0);
+            Point offset = new Point(x, y);
+
+            FormCollection.IC.Renderer.InkSpaceToPixel(
+                FormDisplay.gOneStrokeCanvus, ref origin);
+
+            FormCollection.IC.Renderer.InkSpaceToPixel(
+                FormDisplay.gOneStrokeCanvus, ref offset);
+
+            int pixelX = offset.X - origin.X;
+            int pixelY = offset.Y - origin.Y;
+
+            // Move text objects using pixel displacement
+            foreach (TextObject textObject in TextObjects)
+            {
+                textObject.Location = new Point(
+                    textObject.Location.X + pixelX,
+                    textObject.Location.Y + pixelY);
+            }
+
+            FormDisplay.ClearCanvus();
 			FormDisplay.DrawStrokes();
 			FormDisplay.DrawButtons(true);
 			FormDisplay.UpdateFormDisplay(true);
