@@ -33,6 +33,7 @@ namespace gInkPlus
 		public Bitmap image_oval, image_oval_act;
 		public Bitmap image_oval_filled, image_oval_filled_act;
 		public Bitmap image_text, image_text_act;
+		public Bitmap image_select_move, image_select_move_act;
         private bool SkipNextUndoSnapshot = false;
 
 
