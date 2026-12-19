@@ -63,6 +63,7 @@ namespace gInkPlus
 			public const int Oval = -9;
 			public const int FilledOval = -10;
 			public const int Text = -11;
+			public const int SelectMove = -12;
 
         }
 
@@ -92,6 +93,7 @@ namespace gInkPlus
 		public bool OvalEnabled = true;
 		public bool OvalFilledEnabled = true;
 		public bool TextEnabled = true;
+		public bool SelectMoveEnabled = true;
 
 
         // ===
@@ -174,6 +176,7 @@ namespace gInkPlus
 		public bool TextMode = false;
         public static bool IsInputtingText = false;
         public static bool SuppressEscapeUntilReleased = false;
+		public bool SelectMoveMode = false;
 
 
         // Shared unique identifier for filled shapes

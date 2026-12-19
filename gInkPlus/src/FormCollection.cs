@@ -24,7 +24,7 @@ namespace gInkPlus
 		public Bitmap image_pencil, image_highlighter, image_pencil_act, image_highlighter_act;
 
         // Added by mwtoolz- Shape tools; Line, Dotted Line, Rect, RectFilled, Oval, OvalFilled, text tool
-        public Button btLine, btDottedLine, btArrowLine, btRect, btRectFilled, btOval, btOvalFilled, btText;
+        public Button btLine, btDottedLine, btArrowLine, btRect, btRectFilled, btOval, btOvalFilled, btText, btSelectMove;
         public Bitmap image_line, image_line_act;
 		public Bitmap image_dottedline, image_dottedline_act;
 		public Bitmap image_arrowline, image_arrowline_act;
@@ -91,6 +91,7 @@ namespace gInkPlus
 			btOval = new Button();
 			btOvalFilled = new Button();
 			btText = new Button();
+			btSelectMove = new Button();
 
             SetupShapeButton(btLine, this.btLine_Click);
 			SetupShapeButton(btDottedLine, this.btDottedLine_Click);
@@ -100,6 +101,8 @@ namespace gInkPlus
             SetupShapeButton(btOval, this.btOval_Click);
             SetupShapeButton(btOvalFilled, this.btOvalFilled_Click);
             SetupShapeButton(btText, this.btText_Click);
+			SetupShapeButton(btSelectMove, this.btSelectMove_Click);
+
 
 
             int buttonHeight = (int)(gpButtons.Height * 0.88);
@@ -107,7 +110,8 @@ namespace gInkPlus
             Button[] buttons =
             {
 				btDock, btEraser, btPan, btPointer, btInkVisible, btSnap, btUndo, btClear, btStop,
-                btLine, btDottedLine, btArrowLine, btRect, btRectFilled, btOval, btOvalFilled, btText
+                btLine, btDottedLine, btArrowLine, btRect, btRectFilled, btOval, btOvalFilled, btText,
+				btSelectMove
             };
 
             foreach (Button button in buttons)
@@ -181,6 +185,7 @@ namespace gInkPlus
 
             // Modified by mwtoolz- Readability; Adding helper method PositionButton() to handle Toolbar Button's Visibility and Positioning
             PositionButton(btPan, Root.PanEnabled, ref cumulatedleft);
+			PositionButton(btSelectMove, Root.SelectMoveEnabled, ref cumulatedleft);
             PositionButton(btPointer, Root.PointerEnabled, ref cumulatedleft);
 
             cumulatedleft += (int)(btStop.Width * 0.8);
@@ -343,6 +348,11 @@ namespace gInkPlus
 			image_text = CreateToolbarImage(global::gInkPlus.Properties.Resources.tool_text, btText);
 			btText.Image = image_text;
 
+            // Added by mwtoolz- SelectMove
+            image_select_move_act = CreateToolbarImage(global::gInkPlus.Properties.Resources.select_move_act, btSelectMove);
+            image_select_move = CreateToolbarImage(global::gInkPlus.Properties.Resources.select_move, btSelectMove);
+			btSelectMove.Image = image_select_move;
+
 
 
             // ===
@@ -439,10 +449,7 @@ namespace gInkPlus
             return image;
         }
 
-
-
-        // old code
-        
+		        
         private void IC_Stroke(object sender, InkCollectorStrokeEventArgs e)
 		{
             Debug.WriteLine($"IC_Stroke: Count={IC.Ink.Strokes.Count}, " + $"IsDrawingShape={Root.FormDisplay.IsDrawingGeometricShape}");
@@ -1220,6 +1227,13 @@ namespace gInkPlus
             ResetShapeToolsMode();
             ResetGeneralToolsMode();
 
+			// SelectMove tool
+			if (pen == Root.Tool.SelectMove)
+			{
+				btSelectMove.Image = image_select_move_act;
+				Root.SelectMoveMode = true;
+			}
+
 			// Text tool
 			if (pen == Root.Tool.Text)
 			{
@@ -1479,6 +1493,11 @@ namespace gInkPlus
 		private void btText_Click(object sender, EventArgs e)
 		{
 			SelectPen(Root.Tool.Text);
+		}
+		// == SelectMove tool ==
+		private void btSelectMove_Click(object sender, EventArgs e)
+		{
+			SelectPen(Root.Tool.SelectMove);
 		}
 
 
@@ -2416,11 +2435,13 @@ namespace gInkPlus
             btEraser.Image = image_eraser;
             btPointer.Image = image_pointer;
             btPan.Image = image_pan;
+			btSelectMove.Image = image_select_move;
 
             // Deactivate other modes
             EnterEraserMode(false);
             Root.UnPointer();
             Root.PanMode = false;
+			Root.SelectMoveMode = false;
 			
         }
 
