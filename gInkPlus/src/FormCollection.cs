@@ -2372,6 +2372,9 @@ namespace gInkPlus
 			image_text?.Dispose();
 			image_text_act?.Dispose();
 
+			image_select_move?.Dispose();
+			image_select_move_act?.Dispose();
+
             // Dispose custom cursor
             cursorred?.Dispose();
             cursorred = null;
