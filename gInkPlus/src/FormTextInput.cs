@@ -22,11 +22,47 @@ namespace gInkPlus
         {
             InitializeComponent();
             Opacity = 0.75;
+            txtInput.TextChanged += TxtInput_TextChanged;
+            txtInput.WordWrap = true;
 
             this.root = root;
             KeyDown += FormTextInput_KeyDown;
             Deactivate += FormTextInput_Deactivate;
 
+        }
+
+        private void TxtInput_TextChanged(object sender, EventArgs e)
+        {
+            const int minWidth = 100;
+            const int maxWidth = 700;
+            const int padding = 10;
+
+            using (Graphics g = txtInput.CreateGraphics())
+            {
+                SizeF textSize = g.MeasureString(
+                    txtInput.Text + " ",
+                    txtInput.Font);
+
+                int newWidth = Math.Max(
+                    minWidth,
+                    Math.Min(maxWidth, (int)Math.Ceiling(textSize.Width) + padding));
+
+                txtInput.Width = newWidth;
+
+                // Measure text again using the available width
+                SizeF wrappedSize = g.MeasureString(
+                    txtInput.Text + " ",
+                    txtInput.Font,
+                    newWidth - padding);
+
+                int newHeight = Math.Max(
+                    30,
+                    (int)Math.Ceiling(wrappedSize.Height) + padding);
+
+                txtInput.Height = newHeight;
+
+                ClientSize = new Size(newWidth, newHeight);
+            }
         }
 
         public void BeginTextInput(Point location, string existingText = "")

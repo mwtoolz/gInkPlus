@@ -600,7 +600,7 @@ namespace gInkPlus
                             {
                                 Text = text,
                                 Location = location,
-                                Font = new System.Drawing.Font("Segoe UI", 12f),
+                                Font = Root.DefaultTextFont,
                                 Color = Color.Black,
                                 Transparency = 0
                             });

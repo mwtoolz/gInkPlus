@@ -1,4 +1,6 @@
-﻿namespace gInkPlus
+﻿using System.Windows.Forms;
+
+namespace gInkPlus
 {
     partial class FormTextInput
     {
@@ -36,19 +38,30 @@
             txtInput.AcceptsReturn = true;
             txtInput.AcceptsTab = true;
             txtInput.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            txtInput.Dock = System.Windows.Forms.DockStyle.Fill;
-            txtInput.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+
+            // txtInput.Dock = System.Windows.Forms.DockStyle.Fill;
+            txtInput.Dock = System.Windows.Forms.DockStyle.None;
+            txtInput.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+
+            // txtInput.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            txtInput.Font = Root.DefaultTextFont;
             txtInput.Location = new System.Drawing.Point(0, 0);
             txtInput.Multiline = true;
             txtInput.Name = "txtInput";
-            txtInput.Size = new System.Drawing.Size(800, 450);
+
+            // txtInput.Size = new System.Drawing.Size(800, 450);
+            txtInput.Size = new System.Drawing.Size(100, 30);
+
             txtInput.TabIndex = 0;
             // 
             // FormTextInput
             // 
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;   
             BackColor = System.Drawing.Color.White;
-            ClientSize = new System.Drawing.Size(800, 450);
+
+            // ClientSize = new System.Drawing.Size(800, 450);
+            ClientSize = new System.Drawing.Size(100, 30);
+
             Controls.Add(txtInput);
             FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             KeyPreview = true;

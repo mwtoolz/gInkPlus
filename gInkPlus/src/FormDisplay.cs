@@ -454,11 +454,17 @@ namespace gInkPlus
 
                 using (SolidBrush brush = new SolidBrush(textColor))
                 {
-                    g.DrawString(
-                        textObject.Text,
-                        textObject.Font,
-                        brush,
-                        location);
+                    using (StringFormat format = new StringFormat())
+                    {
+                        format.FormatFlags = StringFormatFlags.LineLimit;
+
+                        g.DrawString(
+                            textObject.Text,
+                            textObject.Font,
+                            brush,
+                            new RectangleF(location.X, location.Y, 700, 1000),
+                            format);
+                    }
                 }
             }
 
