@@ -36,6 +36,7 @@ namespace gInkPlus
             const int minWidth = 100;
             const int maxWidth = 700;
             const int padding = 10;
+            const int formPadding = 12;
 
             using (Graphics g = txtInput.CreateGraphics())
             {
@@ -47,9 +48,6 @@ namespace gInkPlus
                     minWidth,
                     Math.Min(maxWidth, (int)Math.Ceiling(textSize.Width) + padding));
 
-                txtInput.Width = newWidth;
-
-                // Measure text again using the available width
                 SizeF wrappedSize = g.MeasureString(
                     txtInput.Text + " ",
                     txtInput.Font,
@@ -59,9 +57,11 @@ namespace gInkPlus
                     30,
                     (int)Math.Ceiling(wrappedSize.Height) + padding);
 
-                txtInput.Height = newHeight;
+                txtInput.Size = new Size(newWidth, newHeight);
 
-                ClientSize = new Size(newWidth, newHeight);
+                ClientSize = new Size(
+                    newWidth + formPadding * 2,
+                    newHeight + formPadding * 2);
             }
         }
 
