@@ -46,7 +46,7 @@
             // 
             // FormTextInput
             // 
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;   
             BackColor = System.Drawing.Color.White;
             ClientSize = new System.Drawing.Size(800, 450);
             Controls.Add(txtInput);
@@ -62,7 +62,8 @@
         }
 
         #endregion
-
+       
         private System.Windows.Forms.TextBox txtInput;
+
     }
 }

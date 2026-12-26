@@ -2,7 +2,9 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 
@@ -16,11 +18,11 @@ namespace gInkPlus
         public event Action<string, Point> TextCommitted;
         private bool isClosing;
 
-
-
         public FormTextInput(Root root)
         {
             InitializeComponent();
+            Opacity = 0.75;
+
             this.root = root;
             KeyDown += FormTextInput_KeyDown;
             Deactivate += FormTextInput_Deactivate;
@@ -61,10 +63,15 @@ namespace gInkPlus
             if (!string.IsNullOrWhiteSpace(text))
             {
                 TextCommitted?.Invoke(text, textLocation);
+
+                // debug
+                Debug.WriteLine($"Text committed: [{text}]");
+                Debug.WriteLine($"Text location: {textLocation}");
             }
             else
             {
                 // No text entered — refresh display anyway
+                Debug.WriteLine($"No text entered");
                 root.FormDisplay.ClearCanvus();
                 root.FormDisplay.DrawStrokes();
                 root.FormDisplay.DrawButtons(false);
@@ -119,7 +126,6 @@ namespace gInkPlus
                 CommitText();
             }
         }
-
 
     }
 }
