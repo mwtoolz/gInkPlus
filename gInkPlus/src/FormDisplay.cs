@@ -291,15 +291,12 @@ namespace gInkPlus
 
                 if (stroke.PacketCount < 2)
                 {
-                    Debug.WriteLine(
-                        $"Skipping invalid or insufficient stroke: Packets={stroke.PacketCount}");
+                    Debug.WriteLine($"Skipping invalid or insufficient stroke: Packets={stroke.PacketCount}");
                     continue;
                 }
 
-                // new code
-                if (!HasStrokeMovement(stroke))
-                // old code
-                //if (Root.IsShapeMode && !HasStrokeMovement(stroke))
+            
+                if (!HasStrokeMovement(stroke))             
                 {
                     Debug.WriteLine($"DrawStrokes: Skipping zero-movement stroke. Packets={stroke.PacketCount}");
                     continue;
