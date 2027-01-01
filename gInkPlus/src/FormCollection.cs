@@ -492,7 +492,7 @@ namespace gInkPlus
 		}
 		
 
-        private void SaveUndoStrokes()
+        public void SaveUndoStrokes()
 		{
             //debug
             Debug.WriteLine("--------------------------------");
@@ -733,6 +733,13 @@ namespace gInkPlus
                 Root.FormDisplay.CurrentMousePoint = new Point(e.X, e.Y);
                 e.Cancel = true;
                 return;
+            }
+
+            // Text eraser tracking
+            if (Root.EraserMode)
+            {
+                Root.FormDisplay.CurrentMousePoint =
+                    PointToScreen(new Point(e.X, e.Y));
             }
 
             // ====

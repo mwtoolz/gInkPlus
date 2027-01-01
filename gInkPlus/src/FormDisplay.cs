@@ -1174,7 +1174,26 @@ namespace gInkPlus
 
             else if (Root.FormCollection.IC.CollectingInk && Root.EraserMode == true)
 			{
-				ClearCanvus();
+
+                // Added by mwtoolz- Text tool
+                // Check whether the eraser is touching a text annotation
+                TextObject selectedText =
+                    Root.FormDisplay.GetTextObjectAt(
+                        Root.FormDisplay.CurrentMousePoint);
+
+                if (selectedText != null)
+                {
+                    if (!Root.isErasingText)
+                    {
+                        FormCollection.SaveUndoStrokes();
+                        Root.isErasingText = true;
+                    }
+
+                    Root.TextObjects.Remove(selectedText);
+                }
+
+
+                ClearCanvus();
 				DrawStrokes();
 				DrawButtons(false);
 				UpdateFormDisplay(true);

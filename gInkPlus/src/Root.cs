@@ -102,6 +102,7 @@ namespace gInkPlus
         public static FormTextInput TextInputForm;
         public static TextObject EditingTextObject = null;
         public static readonly Font DefaultTextFont = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point);
+        public static bool isErasingText = false;
 
         // ===
 
