@@ -296,13 +296,6 @@ namespace gInkPlus
                     continue;
                 }
 
-                // Ignore the temporary stroke being collected during Select/Move
-                if (Root.SelectMoveMode)
-                {
-                    Debug.WriteLine("DrawStrokes: Skipping temporary SelectMove stroke");
-                    // continue;
-                }
-
                 // new code
                 if (!HasStrokeMovement(stroke))
                 // old code
@@ -856,8 +849,7 @@ namespace gInkPlus
 
                 if (Root.FormCollection.UpdateSelectedTextPosition(CurrentMousePoint))
                 {
-                    Debug.WriteLine($"timer1_Tick: in UpdateSelectedTextPosition..");
-					
+                    Debug.WriteLine($"timer1_Tick: in UpdateSelectedTextPosition..");					
                     ClearCanvus();
                     DrawStrokes();
                     DrawButtons(false);
