@@ -830,7 +830,24 @@ namespace gInkPlus
 				}
 			}
 
-			else if (Root.FormCollection.IC.CollectingInk && Root.EraserMode == false && Root.InkVisible)
+            // Added by mwtoolz- SelectMove tool
+            // Select/Move tool
+            else if (Root.SelectMoveMode &&
+                     Root.FormCollection.IsSelectMoveDragging)
+            {
+                Debug.WriteLine($"timer1_Tick: in Root.SelectMoveMode && Root.FormCollection..");
+
+                if (Root.FormCollection.UpdateSelectedTextPosition(CurrentMousePoint))
+                {
+                    Debug.WriteLine($"timer1_Tick: in UpdateSelectedTextPosition..");
+                    ClearCanvus();
+                    DrawStrokes();
+                    DrawButtons(false);
+                    UpdateFormDisplay(true);
+                }
+            }
+
+            else if (Root.FormCollection.IC.CollectingInk && Root.EraserMode == false && Root.InkVisible)
 			{
 				//ClearCanvus();
 				//DrawStrokes();
@@ -838,9 +855,12 @@ namespace gInkPlus
 				//UpdateFormDisplay();	
 
 				// Added by mwtoolz- Shape tools
-				// 1. DEFAULT STROKE RENDERING (Only runs when there ARE existing strokes and we are NOT drawing shapes)
-				if (Root.FormCollection.IC.Ink.Strokes.Count > 0 && !Root.IsShapeMode)	
+				// 1. DEFAULT STROKE RENDERING (Only runs when there ARE existing strokes and we are NOT drawing or moving shapes)
+				if (Root.FormCollection.IC.Ink.Strokes.Count > 0 && !Root.IsShapeMode && !Root.SelectMoveMode)	
 				{
+
+                    Debug.WriteLine($"timer1_Tick: Running Default Stroke Rendering...");
+
                     Stroke stroke = Root.FormCollection.IC.Ink.Strokes[Root.FormCollection.IC.Ink.Strokes.Count - 1];
 					if (!stroke.Deleted)
 					{
@@ -1171,7 +1191,6 @@ namespace gInkPlus
                 // == END OF PREVIEW OF NEW TOOLS
             }
 
-
             else if (Root.FormCollection.IC.CollectingInk && Root.EraserMode == true)
 			{
 
@@ -1192,7 +1211,7 @@ namespace gInkPlus
 				UpdateFormDisplay(true);
 			}
 
-			else if (Root.Snapping < -58)
+            else if (Root.Snapping < -58)
 			{
 				ClearCanvus();
 				DrawStrokes();

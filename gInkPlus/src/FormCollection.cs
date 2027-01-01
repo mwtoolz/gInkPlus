@@ -23,7 +23,7 @@ namespace gInkPlus
 		public Bitmap image_dock, image_dockback;
 		public Bitmap image_pencil, image_highlighter, image_pencil_act, image_highlighter_act;
 
-        // Added by mwtoolz- Shape tools; Line, Dotted Line, Rect, RectFilled, Oval, OvalFilled, text tool
+        // Added by mwtoolz- Shape tools; Line, Dotted Line, Rect, RectFilled, Oval, OvalFilled, text, SelectMove tool
         public Button btLine, btDottedLine, btArrowLine, btRect, btRectFilled, btOval, btOvalFilled, btText, btSelectMove;
         public Bitmap image_line, image_line_act;
 		public Bitmap image_dottedline, image_dottedline_act;
@@ -35,6 +35,11 @@ namespace gInkPlus
 		public Bitmap image_text, image_text_act;
 		public Bitmap image_select_move, image_select_move_act;
         private bool SkipNextUndoSnapshot = false;
+        // Select/Move tool tracking
+        private bool IsMovingSelectedObject = false;
+        private bool HasMovedSelectedObject = false;
+        public bool IsSelectMoveDragging => IsMovingSelectedObject;
+        private Point LastMoveScreenPoint;
 
 
         // ===
@@ -458,6 +463,13 @@ namespace gInkPlus
             Debug.WriteLine($"IC_Stroke -> HasStrokeMovement: {Root.FormDisplay.HasStrokeMovement(e.Stroke)}");
 
             // Added by mwtoolz
+            // Discard unwanted native stroke in SelectMove Mode
+            if (Root.SelectMoveMode)
+            {
+                IC.Ink.DeleteStroke(e.Stroke);
+                return;
+            }
+
             // Delete unwanted native strokes
             if (!Root.FormDisplay.HasStrokeMovement(e.Stroke))
             {
@@ -473,7 +485,6 @@ namespace gInkPlus
             if (Root.TextMode)
             {
                 IC.Ink.DeleteStroke(e.Stroke);
-
                 return;
             }
 
@@ -483,7 +494,6 @@ namespace gInkPlus
                 Debug.WriteLine($"IC_Stroke- Deleting Stroke!");
                 IC.Ink.DeleteStroke(e.Stroke);
                 Debug.WriteLine($"IC_Stroke- After delete: Count={IC.Ink.Strokes.Count}");
-
                 return;
 			}
 
@@ -691,13 +701,37 @@ namespace gInkPlus
             // Added by mwtoolz= SelectMove tool
             if (Root.SelectMoveMode)
             {
-                e.Cancel = true;
 
                 // Selection and hit-testing will go here
+                // Convert mouse position to screen coordinates
+                Point screenLocation = PointToScreen(new Point(e.X, e.Y));
+
+                // Clear previous selection
+                Root.SelectedTextObject = null;
+                Root.SelectedStroke = null;
+
+                // Check text annotations first because they render above ink strokes
+				// DEBUG- creates unwanted strokes
+                Root.SelectedTextObject = Root.FormDisplay.GetTextObjectAt(screenLocation);
+
+                // Initialise movement tracking
+                IsMovingSelectedObject =
+                    Root.SelectedTextObject != null || Root.SelectedStroke != null;
+
+                HasMovedSelectedObject = false;
+                LastMoveScreenPoint = screenLocation;
+                Root.FormDisplay.CurrentMousePoint = screenLocation;
+
+                // Prevents Microsoft Ink from starting a new drawing stroke
+                // Prepare the background buffer
+                Root.FormDisplay.ClearCanvus(Root.FormDisplay.gOneStrokeCanvus);
+                Root.FormDisplay.DrawStrokes(Root.FormDisplay.gOneStrokeCanvus);
+                Root.FormDisplay.DrawButtons(Root.FormDisplay.gOneStrokeCanvus, false);
+                e.Cancel = true;
+                Debug.WriteLine($"SelectMove MouseDown: CollectingInk={IC.CollectingInk}, " + $"Strokes={IC.Ink.Strokes.Count}");
 
                 return;
             }
-
 
 
             // ======
@@ -736,11 +770,29 @@ namespace gInkPlus
 
         private void IC_MouseMove(object sender, CancelMouseEventArgs e)
 		{
+
+            // Added by mwtoolz- SelectMove tool
+            // Select/Move tool
+            if (Root.SelectMoveMode)
+            {
+                Debug.WriteLine($"SelectMove MouseMove: CollectingInk={IC.CollectingInk}, " + $"Strokes={IC.Ink.Strokes.Count}");
+                // Record the latest mouse position in screen coordinates
+                if (IsMovingSelectedObject)
+                {
+                    Root.FormDisplay.CurrentMousePoint =
+                        PointToScreen(new Point(e.X, e.Y));
+                }
+
+                e.Cancel = true;
+                return;
+            }
+
             // Added by mwtoolz- Shape tools
             // New Code
             // Line, Rect, RectFilled Mode Tracking
             if (Root.IsShapeMode && Root.FormDisplay.IsDrawingGeometricShape)
 			{
+                Debug.WriteLine($"IsShapeMode MouseMove: CollectingInk={IC.CollectingInk}, " + $"Strokes={IC.Ink.Strokes.Count}");
                 Root.FormDisplay.CurrentMousePoint = new Point(e.X, e.Y);
                 e.Cancel = true;
                 return;
@@ -792,6 +844,18 @@ namespace gInkPlus
             SkipNextUndoSnapshot = false;
             Debug.WriteLine($"IC_MouseUp: skipThisUndoSnapshot = {skipThisUndoSnapshot}");
             Debug.WriteLine("IC_MouseUp: Setting SkipNextUndoSnapshot to false!");
+            
+			// Added by mwtoolz- SelectMove tool
+            if (Root.SelectMoveMode)
+            {
+                Debug.WriteLine($"SelectMove MouseUp: CollectingInk={IC.CollectingInk}, " +$"Strokes={IC.Ink.Strokes.Count}");
+                IsMovingSelectedObject = false;
+                HasMovedSelectedObject = false;
+           
+                e.Cancel = true;
+                return;
+            }
+
 
             // ===== LINE / DOTTED LINE / ARROW LINE TOOL - CREATE FINAL STROKE =====
             if ((Root.LineMode || Root.DottedLineMode || Root.ArrowLineMode) &&
@@ -1165,6 +1229,35 @@ namespace gInkPlus
             arrowStroke.ExtendedProperties.Add(Root.ArrowLineGuid, true);
         }
 
+        // SelectMove tool
+        public bool UpdateSelectedTextPosition(Point currentScreenPoint)
+        {
+            if (!IsMovingSelectedObject || Root.SelectedTextObject == null)
+                return false;
+
+            int deltaX = currentScreenPoint.X - LastMoveScreenPoint.X;
+            int deltaY = currentScreenPoint.Y - LastMoveScreenPoint.Y;
+
+            if (deltaX == 0 && deltaY == 0)
+                return false;
+
+            // Save undo snapshot before the first movement
+            if (!HasMovedSelectedObject)
+            {
+                SaveUndoStrokes();
+                HasMovedSelectedObject = true;
+            }
+
+            // Move selected text
+            Root.SelectedTextObject.Location = new Point(
+                Root.SelectedTextObject.Location.X + deltaX,
+                Root.SelectedTextObject.Location.Y + deltaY);
+
+            LastMoveScreenPoint = currentScreenPoint;
+
+            return true;
+        }
+
 
         // ===
 
@@ -1251,10 +1344,12 @@ namespace gInkPlus
 			{
 				btSelectMove.Image = image_select_move_act;
 				Root.SelectMoveMode = true;
-			}
+                SetCanvasCursor();
+                SetFullInputArea();
+            }
 
 			// Text tool
-			if (pen == Root.Tool.Text)
+			else if (pen == Root.Tool.Text)
 			{
 				btText.Image = image_text_act;
 				Root.TextMode = true;
