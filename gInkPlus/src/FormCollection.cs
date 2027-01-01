@@ -559,7 +559,7 @@ namespace gInkPlus
 
 			// Added by mwtoolz
 			// Skip native ink buffer preparation during geometric shape drawing
-			if (Root.IsShapeMode || Root.TextMode) return;
+			if (Root.IsShapeMode || Root.TextMode || Root.SelectMoveMode) return;
 
 			Root.FormDisplay.ClearCanvus(Root.FormDisplay.gOneStrokeCanvus);
 			Root.FormDisplay.DrawStrokes(Root.FormDisplay.gOneStrokeCanvus);
@@ -567,9 +567,11 @@ namespace gInkPlus
 		}
 
         // Refers only to Mouse button down
-        
         private void IC_MouseDown(object sender, CancelMouseEventArgs e)
 		{
+
+            Debug.WriteLine($"Start MouseDown: CollectingInk={IC.CollectingInk}, " + $"Strokes={IC.Ink.Strokes.Count}");
+
             // Added by mwtoolz- Text tool
             // Text tool
             if (Root.TextMode)
@@ -701,7 +703,6 @@ namespace gInkPlus
             // Added by mwtoolz= SelectMove tool
             if (Root.SelectMoveMode)
             {
-
                 // Selection and hit-testing will go here
                 // Convert mouse position to screen coordinates
                 Point screenLocation = PointToScreen(new Point(e.X, e.Y));
@@ -710,14 +711,12 @@ namespace gInkPlus
                 Root.SelectedTextObject = null;
                 Root.SelectedStroke = null;
 
-                // Check text annotations first because they render above ink strokes
+				// Check text annotations first because they render above ink strokes
 				// DEBUG- creates unwanted strokes
-                Root.SelectedTextObject = Root.FormDisplay.GetTextObjectAt(screenLocation);
+				Root.SelectedTextObject = Root.FormDisplay.GetTextObjectAt(screenLocation);
 
                 // Initialise movement tracking
-                IsMovingSelectedObject =
-                    Root.SelectedTextObject != null || Root.SelectedStroke != null;
-
+                IsMovingSelectedObject = Root.SelectedTextObject != null || Root.SelectedStroke != null;
                 HasMovedSelectedObject = false;
                 LastMoveScreenPoint = screenLocation;
                 Root.FormDisplay.CurrentMousePoint = screenLocation;
@@ -727,8 +726,9 @@ namespace gInkPlus
                 Root.FormDisplay.ClearCanvus(Root.FormDisplay.gOneStrokeCanvus);
                 Root.FormDisplay.DrawStrokes(Root.FormDisplay.gOneStrokeCanvus);
                 Root.FormDisplay.DrawButtons(Root.FormDisplay.gOneStrokeCanvus, false);
+                Debug.WriteLine($"SelectMove MouseDown before eCancel: CollectingInk={IC.CollectingInk}, " + $"Strokes={IC.Ink.Strokes.Count}");
                 e.Cancel = true;
-                Debug.WriteLine($"SelectMove MouseDown: CollectingInk={IC.CollectingInk}, " + $"Strokes={IC.Ink.Strokes.Count}");
+                Debug.WriteLine($"SelectMove MouseDown after eCancel: CollectingInk={IC.CollectingInk}, " + $"Strokes={IC.Ink.Strokes.Count}");
 
                 return;
             }
@@ -1344,8 +1344,8 @@ namespace gInkPlus
 			{
 				btSelectMove.Image = image_select_move_act;
 				Root.SelectMoveMode = true;
-                SetCanvasCursor();
-                SetFullInputArea();
+				// Workaround to prevent ink collection
+                SetInkInputRectangle(new Rectangle(0, 0, 1, 1));
             }
 
 			// Text tool
@@ -2534,8 +2534,8 @@ namespace gInkPlus
 			Root.OvalFilledMode = false;
 			btOvalFilled.Image = image_oval_filled;
 
-            // Text
-            Root.FormDisplay.ResetTextInputState();
+			// Text
+			Root.FormDisplay.ResetTextInputState();
             Root.TextMode = false;
             btText.Image = image_text;
 

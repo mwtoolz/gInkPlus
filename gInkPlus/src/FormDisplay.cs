@@ -296,6 +296,13 @@ namespace gInkPlus
                     continue;
                 }
 
+                // Ignore the temporary stroke being collected during Select/Move
+                if (Root.SelectMoveMode)
+                {
+                    Debug.WriteLine("DrawStrokes: Skipping temporary SelectMove stroke");
+                    // continue;
+                }
+
                 // new code
                 if (!HasStrokeMovement(stroke))
                 // old code
@@ -458,12 +465,23 @@ namespace gInkPlus
                     {
                         format.FormatFlags = StringFormatFlags.LineLimit;
 
+                        // new code
+                        // Measure the actual text dimensions
+                        SizeF textSize = g.MeasureString(textObject.Text, textObject.Font, 700, format);
+
+                        // Draw using the measured dimensions
+                        g.DrawString(textObject.Text, textObject.Font,brush,new RectangleF(location.X,location.Y, textSize.Width,textSize.Height),format);
+
+                        // old code
+                        /*
                         g.DrawString(
                             textObject.Text,
                             textObject.Font,
                             brush,
                             new RectangleF(location.X, location.Y, 700, 1000),
                             format);
+						*/
+
                     }
                 }
             }
@@ -832,18 +850,19 @@ namespace gInkPlus
 
             // Added by mwtoolz- SelectMove tool
             // Select/Move tool
-            else if (Root.SelectMoveMode &&
-                     Root.FormCollection.IsSelectMoveDragging)
+            else if (Root.SelectMoveMode && Root.FormCollection.IsSelectMoveDragging)
             {
                 Debug.WriteLine($"timer1_Tick: in Root.SelectMoveMode && Root.FormCollection..");
 
                 if (Root.FormCollection.UpdateSelectedTextPosition(CurrentMousePoint))
                 {
                     Debug.WriteLine($"timer1_Tick: in UpdateSelectedTextPosition..");
+					
                     ClearCanvus();
                     DrawStrokes();
                     DrawButtons(false);
                     UpdateFormDisplay(true);
+					
                 }
             }
 
@@ -1344,9 +1363,9 @@ namespace gInkPlus
 		// Text tool
 		public void ResetTextInputState()
 		{
-			// IsInputText = false;
-			// oldTextBoxValid = false;
-		}
+            Root.IsInputtingText = false;
+            Root.EditingTextObject = null;
+        }
 
         // === 
 
