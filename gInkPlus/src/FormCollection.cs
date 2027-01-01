@@ -688,7 +688,18 @@ namespace gInkPlus
 				return;
 			}
 
-			
+            // Added by mwtoolz= SelectMove tool
+            if (Root.SelectMoveMode)
+            {
+                e.Cancel = true;
+
+                // Selection and hit-testing will go here
+
+                return;
+            }
+
+
+
             // ======
 
 
