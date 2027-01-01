@@ -774,6 +774,7 @@ namespace gInkPlus
 
 		private void IC_MouseUp(object sender, CancelMouseEventArgs e)
 		{
+
             // Added by mwtoolz- Shape tools
             // Capture and reset the flag for this mouse action.
             bool skipThisUndoSnapshot = SkipNextUndoSnapshot;
@@ -1205,8 +1206,8 @@ namespace gInkPlus
 				exceptiontick++;
 				exc = false;
 				try
-				{
-					if (enter)
+				{					
+                    if (enter)
 					{
 						IC.EditingMode = InkOverlayEditingMode.Delete;
 						Root.EraserMode = true;

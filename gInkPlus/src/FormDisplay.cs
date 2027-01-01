@@ -1183,15 +1183,8 @@ namespace gInkPlus
 
                 if (selectedText != null)
                 {
-                    if (!Root.isErasingText)
-                    {
-                        FormCollection.SaveUndoStrokes();
-                        Root.isErasingText = true;
-                    }
-
                     Root.TextObjects.Remove(selectedText);
                 }
-
 
                 ClearCanvus();
 				DrawStrokes();
