@@ -834,9 +834,9 @@ namespace gInkPlus
             {
                 Debug.WriteLine($"timer1_Tick: in Root.SelectMoveMode && Root.FormCollection..");
 
-                if (Root.FormCollection.UpdateSelectedTextPosition(CurrentMousePoint))
+                if (Root.FormCollection.UpdateSelectedObjectPosition(CurrentMousePoint))
                 {
-                    Debug.WriteLine($"timer1_Tick: in UpdateSelectedTextPosition..");					
+                    Debug.WriteLine($"timer1_Tick: in UpdateSelectedObjectPosition..");					
                     ClearCanvus();
                     DrawStrokes();
                     DrawButtons(false);

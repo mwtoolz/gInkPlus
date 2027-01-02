@@ -617,7 +617,7 @@ namespace gInkPlus
                         Root.FormDisplay.DrawButtons(false);
                         Root.FormDisplay.UpdateFormDisplay(true);
 
-                        System.Diagnostics.Debug.WriteLine($"Text committed: {text}, Total objects: {Root.TextObjects.Count}");
+                        Debug.WriteLine($"Text committed: {text}, Total objects: {Root.TextObjects.Count}");
 
                     };
 
@@ -698,6 +698,28 @@ namespace gInkPlus
 
 				// Check text annotations first because they render above ink strokes
 				Root.SelectedTextObject = Root.FormDisplay.GetTextObjectAt(screenLocation);
+
+                // If no text was selected, check for an ink stroke
+                if (Root.SelectedTextObject == null)
+                {
+                    Point inkLocation = new Point(e.X, e.Y);
+
+                    IC.Renderer.PixelToInkSpace(Root.FormDisplay.gOneStrokeCanvus, ref inkLocation);
+
+                    var hitStrokes = IC.Ink.HitTest(inkLocation, 10);
+
+                    if (hitStrokes.Count > 0)
+                    {
+                        // Select the topmost matching stroke
+                        Root.SelectedStroke = hitStrokes[hitStrokes.Count - 1];
+                        Debug.WriteLine("IC_MouseDown: SelectMove- Ink Stroke selected.");
+                    }
+                }
+				else
+				{
+                    Debug.WriteLine("IC_MouseDown: SelectMove- Text Object selected.");
+
+                }
 
                 // Initialise movement tracking
                 IsMovingSelectedObject = Root.SelectedTextObject != null || Root.SelectedStroke != null;
@@ -1219,6 +1241,56 @@ namespace gInkPlus
         }
 
         // SelectMove tool
+        // New code
+        public bool UpdateSelectedObjectPosition(Point currentScreenPoint)
+        {
+            if (!IsMovingSelectedObject)
+                return false;
+
+            int deltaX = currentScreenPoint.X - LastMoveScreenPoint.X;
+            int deltaY = currentScreenPoint.Y - LastMoveScreenPoint.Y;
+
+            if (deltaX == 0 && deltaY == 0)
+                return false;
+
+            // Move selected text annotation
+            if (Root.SelectedTextObject != null)
+            {
+                Root.SelectedTextObject.Location = new Point(
+                    Root.SelectedTextObject.Location.X + deltaX,
+                    Root.SelectedTextObject.Location.Y + deltaY);
+            }
+            // Move selected ink stroke or geometric shape
+            else if (Root.SelectedStroke != null)
+            {
+                Point previousPoint = PointToClient(LastMoveScreenPoint);
+                Point currentPoint = PointToClient(currentScreenPoint);
+
+                IC.Renderer.PixelToInkSpace(
+                    Root.FormDisplay.gOneStrokeCanvus, ref previousPoint);
+
+                IC.Renderer.PixelToInkSpace(
+                    Root.FormDisplay.gOneStrokeCanvus, ref currentPoint);
+
+                int inkDeltaX = currentPoint.X - previousPoint.X;
+                int inkDeltaY = currentPoint.Y - previousPoint.Y;
+
+                Root.SelectedStroke.Move(inkDeltaX, inkDeltaY);
+            }
+            else
+            {
+                return false;
+            }
+
+            HasMovedSelectedObject = true;
+            LastMoveScreenPoint = currentScreenPoint;
+
+            return true;
+        }
+
+
+        // Old code
+        /*
         public bool UpdateSelectedTextPosition(Point currentScreenPoint)
         {
             if (!IsMovingSelectedObject || Root.SelectedTextObject == null)
@@ -1233,7 +1305,6 @@ namespace gInkPlus
             // Save undo snapshot before the first movement
             if (!HasMovedSelectedObject)
             {
-                // SaveUndoStrokes();
                 HasMovedSelectedObject = true;
             }
 
@@ -1246,6 +1317,8 @@ namespace gInkPlus
 
             return true;
         }
+
+		*/
 
 
         // ===
