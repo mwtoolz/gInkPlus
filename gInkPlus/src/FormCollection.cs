@@ -6,6 +6,7 @@ using System.Data;
 using System.Diagnostics;
 using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
@@ -543,7 +544,7 @@ namespace gInkPlus
             }
 
 			// Added by mwtoolz
-			// Skip native ink buffer preparation during geometric shape drawing
+			// Skip native ink buffer preparation during geometric shape drawing, text and selectmove
 			if (Root.IsShapeMode || Root.TextMode || Root.SelectMoveMode) return;
 
 			Root.FormDisplay.ClearCanvus(Root.FormDisplay.gOneStrokeCanvus);
@@ -705,19 +706,17 @@ namespace gInkPlus
                     Point inkLocation = new Point(e.X, e.Y);
 
                     IC.Renderer.PixelToInkSpace(Root.FormDisplay.gOneStrokeCanvus, ref inkLocation);
-
                     var hitStrokes = IC.Ink.HitTest(inkLocation, 10);
-
+               
                     if (hitStrokes.Count > 0)
                     {
-                        // Select the topmost matching stroke
                         Root.SelectedStroke = hitStrokes[hitStrokes.Count - 1];
-                        Debug.WriteLine("IC_MouseDown: SelectMove- Ink Stroke selected.");
                     }
-                }
-				else
-				{
-                    Debug.WriteLine("IC_MouseDown: SelectMove- Text Object selected.");
+                    else
+                    {
+                        // Check the interior of filled geometric shapes
+                        Root.SelectedStroke = GetFilledShapeAt(screenLocation);
+                    }
 
                 }
 
@@ -1239,9 +1238,36 @@ namespace gInkPlus
 
             arrowStroke.ExtendedProperties.Add(Root.ArrowLineGuid, true);
         }
+        
+        // Added by mwtoolz- SelectMove tool
+        public Stroke GetFilledShapeAt(Point screenLocation)
+        {
+            Point clickLocation = PointToClient(screenLocation);
 
-        // SelectMove tool
-        // New code
+            foreach (Stroke stroke in IC.Ink.Strokes)
+            {
+                if (!stroke.ExtendedProperties.DoesPropertyExist(Root.FilledShapeGuid))
+                    continue;
+
+                // Get the shape's points in Ink Space
+                Point[] inkPoints = stroke.GetPoints();
+                Point[] screenPoints = (Point[])inkPoints.Clone();
+
+                // Convert to pixel coordinates
+                IC.Renderer.InkSpaceToPixel(Root.FormDisplay.gOneStrokeCanvus, ref screenPoints);
+
+                using (GraphicsPath path = new GraphicsPath())
+                {
+                    path.AddPolygon(screenPoints);
+
+                    if (path.IsVisible(clickLocation))
+                        return stroke;
+                }
+            }
+
+            return null;
+        }
+
         public bool UpdateSelectedObjectPosition(Point currentScreenPoint)
         {
             if (!IsMovingSelectedObject)
@@ -1287,39 +1313,6 @@ namespace gInkPlus
 
             return true;
         }
-
-
-        // Old code
-        /*
-        public bool UpdateSelectedTextPosition(Point currentScreenPoint)
-        {
-            if (!IsMovingSelectedObject || Root.SelectedTextObject == null)
-                return false;
-
-            int deltaX = currentScreenPoint.X - LastMoveScreenPoint.X;
-            int deltaY = currentScreenPoint.Y - LastMoveScreenPoint.Y;
-
-            if (deltaX == 0 && deltaY == 0)
-                return false;
-
-            // Save undo snapshot before the first movement
-            if (!HasMovedSelectedObject)
-            {
-                HasMovedSelectedObject = true;
-            }
-
-            // Move selected text
-            Root.SelectedTextObject.Location = new Point(
-                Root.SelectedTextObject.Location.X + deltaX,
-                Root.SelectedTextObject.Location.Y + deltaY);
-
-            LastMoveScreenPoint = currentScreenPoint;
-
-            return true;
-        }
-
-		*/
-
 
         // ===
 
