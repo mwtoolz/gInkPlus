@@ -697,7 +697,6 @@ namespace gInkPlus
                 Root.SelectedStroke = null;
 
 				// Check text annotations first because they render above ink strokes
-				// DEBUG- creates unwanted strokes
 				Root.SelectedTextObject = Root.FormDisplay.GetTextObjectAt(screenLocation);
 
                 // Initialise movement tracking
@@ -711,10 +710,7 @@ namespace gInkPlus
                 Root.FormDisplay.ClearCanvus(Root.FormDisplay.gOneStrokeCanvus);
                 Root.FormDisplay.DrawStrokes(Root.FormDisplay.gOneStrokeCanvus);
                 Root.FormDisplay.DrawButtons(Root.FormDisplay.gOneStrokeCanvus, false);
-                Debug.WriteLine($"SelectMove MouseDown before eCancel: CollectingInk={IC.CollectingInk}, " + $"Strokes={IC.Ink.Strokes.Count}");
                 e.Cancel = true;
-                Debug.WriteLine($"SelectMove MouseDown after eCancel: CollectingInk={IC.CollectingInk}, " + $"Strokes={IC.Ink.Strokes.Count}");
-
                 return;
             }
 
