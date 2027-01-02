@@ -604,15 +604,16 @@ namespace gInkPlus
                         }
                         else
                         {
-                            // Create a new text object
-                            Root.TextObjects.Add(new TextObject
-                            {
-                                Text = text,
-                                Location = location,
-                                Font = Root.DefaultTextFont,
-                                Color = Color.Black,
-                                Transparency = 0
-                            });
+							// Create a new text object
+							Root.TextObjects.Add(new TextObject
+							{
+								Text = text,
+								Location = location,
+								Font = Root.DefaultTextFont,
+								Color = IC.DefaultDrawingAttributes.Color,
+								// Color = IC?.DefaultDrawingAttributes?.Color ?? Color.Black,
+								Transparency = 0
+							});
                         }
 
                         Root.EditingTextObject = null;
@@ -635,21 +636,28 @@ namespace gInkPlus
 
                 }
 
-				// To allow input of text
+                // To allow input of text
                 Root.Pointer();
 
                 Root.EditingTextObject = selectedText;
 
                 if (selectedText != null)
                 {
+                    // Editing existing text: retain its original colour
                     Root.TextInputForm.BeginTextInput(
                         selectedText.Location,
-                        selectedText.Text);
+                        selectedText.Text,
+                        selectedText.Color);
                 }
                 else
                 {
-                    Root.TextInputForm.BeginTextInput(screenLocation);
+                    // New text: follow the currently selected pen colour
+                    Root.TextInputForm.BeginTextInput(
+                        screenLocation,
+                        "",
+                        IC.DefaultDrawingAttributes.Color);
                 }
+
                 return;
             }
 

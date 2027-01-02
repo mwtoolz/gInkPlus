@@ -65,7 +65,7 @@ namespace gInkPlus
             }
         }
 
-        public void BeginTextInput(Point location, string existingText = "")
+        public void BeginTextInput(Point location, string existingText = "", Color textColor = default)
         {
 
             isClosing = false;
@@ -75,6 +75,7 @@ namespace gInkPlus
             isEditing = !string.IsNullOrEmpty(existingText);
 
             txtInput.Text = existingText;
+            txtInput.ForeColor = textColor == default ? Color.Black : textColor;
             txtInput.SelectionStart = txtInput.Text.Length;
 
             Location = location;
