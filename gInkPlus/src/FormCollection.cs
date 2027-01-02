@@ -466,7 +466,14 @@ namespace gInkPlus
             // check whether it is just a dot
 			Debug.WriteLine($"IC_Stroke -> PacketCount: {e.Stroke.PacketCount}");
             Debug.WriteLine($"IC_Stroke -> HasStrokeMovement: {Root.FormDisplay.HasStrokeMovement(e.Stroke)}");
-			          
+
+            // Ignore Stroke event during erasing
+            if (Root.EraserMode && HasErasedFilledShape)
+            {
+                Debug.WriteLine("IC_Stroke: EraserMode on filled shaped active - skipping undo snapshot.");
+                return;
+            }
+
             // Delete unwanted native strokes
             if (!Root.FormDisplay.HasStrokeMovement(e.Stroke))
             {

@@ -1207,19 +1207,26 @@ namespace gInkPlus
                 }
 
                 // Check whether the eraser is touching the interior of a filled shape
-                Stroke selectedShape = Root.FormCollection.GetFilledShapeAt(Root.FormDisplay.CurrentMousePoint);
-
-                if (selectedShape != null)
+                if (!Root.FormCollection.HasErasedFilledShape)
                 {
-                    Debug.WriteLine($"timer1_Tick: EraserMode- Removing selected shape.");
-                    int beforeCount = Root.FormCollection.IC.Ink.Strokes.Count;
-                    Root.FormCollection.IC.Ink.DeleteStroke(selectedShape);
-                    Root.FormCollection.HasErasedFilledShape = true;
-                    int afterCount = Root.FormCollection.IC.Ink.Strokes.Count;
+                    Stroke selectedShape =
+                        Root.FormCollection.GetFilledShapeAt(
+                            Root.FormDisplay.CurrentMousePoint);
 
-                    Debug.WriteLine($"Eraser: Strokes before={beforeCount}, after={afterCount}");
+                    if (selectedShape != null)
+                    {
+                        Debug.WriteLine("timer1_Tick: EraserMode- Removing selected shape.");
 
+                        int beforeCount = Root.FormCollection.IC.Ink.Strokes.Count;
 
+                        Root.FormCollection.IC.Ink.DeleteStroke(selectedShape);
+
+                        Root.FormCollection.HasErasedFilledShape = true;
+
+                        int afterCount = Root.FormCollection.IC.Ink.Strokes.Count;
+
+                        Debug.WriteLine($"Eraser: Strokes before={beforeCount}, after={afterCount}");
+                    }
                 }
 
                 ClearCanvus();
