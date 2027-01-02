@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace gInkPlus
@@ -21,7 +16,7 @@ namespace gInkPlus
             string version = Application.ProductVersion.Split('+')[0];
             string about = "gInkPlus v" + version + "\r\n";
             about += "\r\n";
-            about += "gInkPlus (c) 2026 mwtoolz\r\n";		
+            about += "gInkPlus (c) 2026-2027 Menuchah Waters\r\n";		
             about += "Based on gInk by (c) 2016-2020 Weizhi Nai\r\n";
             about += "\r\n";
             about += "https://github.com/mwtoolz/gInkPlus\r\n";
