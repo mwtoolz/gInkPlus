@@ -147,6 +147,7 @@ namespace gInkPlus
         public Hotkey Hotkey_Oval = new Hotkey();
         public Hotkey Hotkey_Filled_Oval = new Hotkey();
 		public Hotkey Hotkey_Text = new Hotkey();
+		public Hotkey Hotkey_Select_Move = new Hotkey();
 
 
         // ====
@@ -783,6 +784,10 @@ namespace gInkPlus
 
 						case "HOTKEY_TEXT":
 							Hotkey_Text.Parse(sPara);
+							break;
+
+						case "HOTKEY_SELECT_MOVE":
+							Hotkey_Select_Move.Parse(sPara);
 							break;
 
 

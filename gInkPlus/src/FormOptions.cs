@@ -188,6 +188,7 @@ namespace gInkPlus
             shapeHotkeyBoxes[5].Hotkey = Root.Hotkey_Oval;
             shapeHotkeyBoxes[6].Hotkey = Root.Hotkey_Filled_Oval;
 			shapeHotkeyBoxes[7].Hotkey = Root.Hotkey_Text;
+			shapeHotkeyBoxes[8].Hotkey = Root.Hotkey_Select_Move;
 
             FormOptions_LocalReload();
 		}
@@ -216,6 +217,7 @@ namespace gInkPlus
             shapeHotkeyLabels[5].Text = Root.Local.ButtonNameOval;
             shapeHotkeyLabels[6].Text = Root.Local.ButtonNameFilledOval;
             shapeHotkeyLabels[7].Text = Root.Local.ButtonNameText;
+			shapeHotkeyLabels[8].Text = Root.Local.ButtonNameSelectMove;
 
 
             //===
@@ -479,7 +481,7 @@ namespace gInkPlus
         private void CreateShapeHotkeyTable()
         {
 			// Size of Hotkeys
-            shapeHotkeyLabels = new Label[8];
+            shapeHotkeyLabels = new Label[9];
 
             // Table
             tlpShapeHotkeys = new TableLayoutPanel();

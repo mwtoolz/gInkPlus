@@ -409,7 +409,7 @@ namespace gInkPlus
             this.toolTip.SetToolTip(this.btOval, Root.Local.ButtonNameOval + " (" + Root.Hotkey_Oval.ToString() + ")");
             this.toolTip.SetToolTip(this.btOvalFilled, Root.Local.ButtonNameFilledOval + " (" + Root.Hotkey_Filled_Oval.ToString() + ")");
             this.toolTip.SetToolTip(this.btText, Root.Local.ButtonNameText + " (" + Root.Hotkey_Text.ToString() + ")");
-            this.toolTip.SetToolTip(this.btSelectMove, Root.Local.ButtonNameSelectMove);
+            this.toolTip.SetToolTip(this.btSelectMove, Root.Local.ButtonNameSelectMove + " (" + Root.Hotkey_Select_Move.ToString() + ")");
 
             this.toolTip.SetToolTip(this.btPan, Root.Local.ButtonNamePan + " (" + Root.Hotkey_Pan.ToString() + ")");
 			this.toolTip.SetToolTip(this.btPointer, Root.Local.ButtonNameMousePointer + " (" + Root.Hotkey_Pointer.ToString() + ")");
@@ -418,9 +418,6 @@ namespace gInkPlus
 			this.toolTip.SetToolTip(this.btUndo, Root.Local.ButtonNameUndo + " (" + Root.Hotkey_Undo.ToString() + ")");
 			this.toolTip.SetToolTip(this.btClear, Root.Local.ButtonNameClear + " (" + Root.Hotkey_Clear.ToString() + ")");
 			this.toolTip.SetToolTip(this.btStop, Root.Local.ButtonNameExit + " (ESC)");
-
-			// TODO by mwtoolz for Shape Tools
-
 
 		}
 
@@ -1799,11 +1796,12 @@ namespace gInkPlus
         bool LastOvalStatus = false;
         bool LastFilledOvalStatus = false;
 		bool LastTextStatus = false;
+		bool LastSelectMoveStatus = false;
 
 
 		//===
 
-        private void gpPenWidth_MouseDown(object sender, MouseEventArgs e)
+		private void gpPenWidth_MouseDown(object sender, MouseEventArgs e)
 		{
 			gpPenWidth_MouseOn = true;
 		}
@@ -2233,11 +2231,20 @@ namespace gInkPlus
                 // Text
                 pressed = (GetKeyState(Root.Hotkey_Text.Key) & 0x8000) == 0x8000;
                 if (pressed && !LastTextStatus &&
-                    Root.Hotkey_Oval.ModifierMatch(control, alt, shift, win))
+                    Root.Hotkey_Text.ModifierMatch(control, alt, shift, win))
                 {
                     SelectPen(Root.Tool.Text);
                 }
                 LastTextStatus = pressed;
+
+                // Select Move
+                pressed = (GetKeyState(Root.Hotkey_Select_Move.Key) & 0x8000) == 0x8000;
+                if (pressed && !LastSelectMoveStatus &&
+                    Root.Hotkey_Select_Move.ModifierMatch(control, alt, shift, win))
+                {
+                    SelectPen(Root.Tool.SelectMove);
+                }
+                LastSelectMoveStatus = pressed;
 
 
                 //===
