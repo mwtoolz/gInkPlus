@@ -92,28 +92,57 @@
 			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
 			this.tabPage3.SuspendLayout();
 			this.SuspendLayout();
-			// 
-			// cbEraserEnabled
-			// 
-			this.cbEraserEnabled.AutoSize = true;
-			this.cbEraserEnabled.Location = new System.Drawing.Point(58, 125);
-			this.cbEraserEnabled.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.cbEraserEnabled.Name = "cbEraserEnabled";
-			this.cbEraserEnabled.Size = new System.Drawing.Size(22, 21);
-			this.cbEraserEnabled.TabIndex = 0;
-			this.cbEraserEnabled.UseVisualStyleBackColor = true;
-			this.cbEraserEnabled.CheckedChanged += new System.EventHandler(this.cbEraserEnabled_CheckedChanged);
-			// 
-			// cbPointerEnabled
-			// 
-			this.cbPointerEnabled.AutoSize = true;
-			this.cbPointerEnabled.Location = new System.Drawing.Point(206, 125);
-			this.cbPointerEnabled.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.cbPointerEnabled.Name = "cbPointerEnabled";
-			this.cbPointerEnabled.Size = new System.Drawing.Size(22, 21);
-			this.cbPointerEnabled.TabIndex = 0;
-			this.cbPointerEnabled.UseVisualStyleBackColor = true;
-			this.cbPointerEnabled.CheckedChanged += new System.EventHandler(this.cbPointerEnabled_CheckedChanged);
+
+			// Modified by mwtoolz- Re-arranging code for readability
+
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.BackgroundImage = global::gInkPlus.Properties.Resources.paneloption;
+            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.pictureBox1.Location = new System.Drawing.Point(12, 23);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(701, 81);
+            this.pictureBox1.TabIndex = 7;
+            this.pictureBox1.TabStop = false;
+
+            // 
+            // cbEraserEnabled
+            // 
+            this.cbEraserEnabled.AutoSize = true;
+            this.cbEraserEnabled.Location = new System.Drawing.Point(58, 125);
+            this.cbEraserEnabled.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cbEraserEnabled.Name = "cbEraserEnabled";
+            this.cbEraserEnabled.Size = new System.Drawing.Size(22, 21);
+            this.cbEraserEnabled.TabIndex = 0;
+            this.cbEraserEnabled.UseVisualStyleBackColor = true;
+            this.cbEraserEnabled.CheckedChanged += new System.EventHandler(this.cbEraserEnabled_CheckedChanged);
+
+            // 
+            // cbPanEnabled
+            // 
+            this.cbPanEnabled.AutoSize = true;
+            this.cbPanEnabled.Location = new System.Drawing.Point(130, 125);
+            this.cbPanEnabled.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cbPanEnabled.Name = "cbPanEnabled";
+            this.cbPanEnabled.Size = new System.Drawing.Size(22, 21);
+            this.cbPanEnabled.TabIndex = 0;
+            this.cbPanEnabled.UseVisualStyleBackColor = true;
+            this.cbPanEnabled.CheckedChanged += new System.EventHandler(this.cbPanEnabled_CheckedChanged);
+
+            // 
+            // cbPointerEnabled
+            // 
+            this.cbPointerEnabled.AutoSize = true;
+            this.cbPointerEnabled.Location = new System.Drawing.Point(206, 125);
+            this.cbPointerEnabled.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cbPointerEnabled.Name = "cbPointerEnabled";
+            this.cbPointerEnabled.Size = new System.Drawing.Size(22, 21);
+            this.cbPointerEnabled.TabIndex = 0;
+            this.cbPointerEnabled.UseVisualStyleBackColor = true;
+            this.cbPointerEnabled.CheckedChanged += new System.EventHandler(this.cbPointerEnabled_CheckedChanged);
+
 			// 
 			// cbSnapEnabled
 			// 
@@ -292,17 +321,7 @@
 			this.lbLanguage.Size = new System.Drawing.Size(81, 20);
 			this.lbLanguage.TabIndex = 8;
 			this.lbLanguage.Text = "Language";
-			// 
-			// pictureBox1
-			// 
-			this.pictureBox1.BackgroundImage = global::gInkPlus.Properties.Resources.paneloption;
-			this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-			this.pictureBox1.Location = new System.Drawing.Point(12, 23);
-			this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.pictureBox1.Name = "pictureBox1";
-			this.pictureBox1.Size = new System.Drawing.Size(701, 81);
-			this.pictureBox1.TabIndex = 7;
-			this.pictureBox1.TabStop = false;
+		
 			// 
 			// comboLanguage
 			// 
@@ -325,17 +344,7 @@
 			this.cbInkVisibleEnabled.TabIndex = 0;
 			this.cbInkVisibleEnabled.UseVisualStyleBackColor = true;
 			this.cbInkVisibleEnabled.CheckedChanged += new System.EventHandler(this.cbInkVisibleEnabled_CheckedChanged);
-			// 
-			// cbPanEnabled
-			// 
-			this.cbPanEnabled.AutoSize = true;
-			this.cbPanEnabled.Location = new System.Drawing.Point(130, 125);
-			this.cbPanEnabled.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.cbPanEnabled.Name = "cbPanEnabled";
-			this.cbPanEnabled.Size = new System.Drawing.Size(22, 21);
-			this.cbPanEnabled.TabIndex = 0;
-			this.cbPanEnabled.UseVisualStyleBackColor = true;
-			this.cbPanEnabled.CheckedChanged += new System.EventHandler(this.cbPanEnabled_CheckedChanged);
+		
 			// 
 			// cbAllowDragging
 			// 
