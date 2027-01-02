@@ -402,9 +402,14 @@ namespace gInkPlus
 
 			// Added by mwtoolz- ToolTips for additional tools
 			this.toolTip.SetToolTip(this.btLine, Root.Local.ButtonNameLine + " (" + Root.Hotkey_Line.ToString() + ")");
-
-
-
+            this.toolTip.SetToolTip(this.btDottedLine, Root.Local.ButtonNameDottedLine + " (" + Root.Hotkey_Dotted_Line.ToString() + ")");
+            this.toolTip.SetToolTip(this.btArrowLine, Root.Local.ButtonNameArrowLine + " (" + Root.Hotkey_Arrow_Line.ToString() + ")");
+            this.toolTip.SetToolTip(this.btRect, Root.Local.ButtonNameRectangle + " (" + Root.Hotkey_Rectangle.ToString() + ")");
+            this.toolTip.SetToolTip(this.btRectFilled, Root.Local.ButtonNameFilledRectangle + " (" + Root.Hotkey_Filled_Rectangle.ToString() + ")");
+            this.toolTip.SetToolTip(this.btOval, Root.Local.ButtonNameOval + " (" + Root.Hotkey_Oval.ToString() + ")");
+            this.toolTip.SetToolTip(this.btOvalFilled, Root.Local.ButtonNameFilledOval + " (" + Root.Hotkey_Filled_Oval.ToString() + ")");
+            this.toolTip.SetToolTip(this.btText, Root.Local.ButtonNameText + " (" + Root.Hotkey_Text.ToString() + ")");
+            this.toolTip.SetToolTip(this.btSelectMove, Root.Local.ButtonNameSelectMove);
 
             this.toolTip.SetToolTip(this.btPan, Root.Local.ButtonNamePan + " (" + Root.Hotkey_Pan.ToString() + ")");
 			this.toolTip.SetToolTip(this.btPointer, Root.Local.ButtonNameMousePointer + " (" + Root.Hotkey_Pointer.ToString() + ")");

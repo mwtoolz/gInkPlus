@@ -34,6 +34,7 @@ namespace gInkPlus
         public string ButtonNameOval= "Oval";
         public string ButtonNameFilledOval = "Filled Oval";
 		public string ButtonNameText = "Text";
+		public string ButtonNameSelectMove = "Select Move";
 
 
         //===
