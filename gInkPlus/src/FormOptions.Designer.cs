@@ -40,34 +40,49 @@
 			gInkPlus.Hotkey hotkey_redo = new gInkPlus.Hotkey();	// Redo
 			gInkPlus.Hotkey hotkey_undo = new gInkPlus.Hotkey();	// Undo
 			gInkPlus.Hotkey hotkey_eraser = new gInkPlus.Hotkey();	// Eraser
-			gInkPlus.Hotkey hotkey_global = new gInkPlus.Hotkey();	// Global
+			gInkPlus.Hotkey hotkey_global = new gInkPlus.Hotkey();  // Global
 
-			this.cbEraserEnabled = new System.Windows.Forms.CheckBox();
-			this.cbPointerEnabled = new System.Windows.Forms.CheckBox();
-			this.cbSnapEnabled = new System.Windows.Forms.CheckBox();
+            // Modified by mwtoolz- Re-arranging code for readability
+
+            // Tab 1(General)
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+
+            this.cbEraserEnabled = new System.Windows.Forms.CheckBox();
+            this.cbPanEnabled = new System.Windows.Forms.CheckBox();
+            this.cbPointerEnabled = new System.Windows.Forms.CheckBox();
+
+            this.cbWidthEnabled = new System.Windows.Forms.CheckBox();
+            this.cbInkVisibleEnabled = new System.Windows.Forms.CheckBox();
+            this.cbSnapEnabled = new System.Windows.Forms.CheckBox();
 			this.cbUndoEnabled = new System.Windows.Forms.CheckBox();
 			this.cbClearEnabled = new System.Windows.Forms.CheckBox();
-			this.cbWidthEnabled = new System.Windows.Forms.CheckBox();
-			this.cbWhiteIcon = new System.Windows.Forms.CheckBox();
-			this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
-			this.tbSnapPath = new System.Windows.Forms.TextBox();
-			this.lbSnapshotsavepath = new System.Windows.Forms.Label();
-			this.btSnapPath = new System.Windows.Forms.Button();
-			this.lbNote = new System.Windows.Forms.Label();
+
+            this.lbLanguage = new System.Windows.Forms.Label();
+            this.comboLanguage = new System.Windows.Forms.ComboBox();
+
+            this.lbCanvascursor = new System.Windows.Forms.Label();
+            this.comboCanvasCursor = new System.Windows.Forms.ComboBox();
+
+            this.tbSnapPath = new System.Windows.Forms.TextBox();
+            this.lbSnapshotsavepath = new System.Windows.Forms.Label();
+            this.btSnapPath = new System.Windows.Forms.Button();
+            this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
+
+            this.cbWhiteIcon = new System.Windows.Forms.CheckBox();
+            this.cbAllowDragging = new System.Windows.Forms.CheckBox();
+            this.lbNote = new System.Windows.Forms.Label();
+            
+            // Tab 2(Pen- Std Color Dialog)
 			this.colorDialog1 = new System.Windows.Forms.ColorDialog();
-			this.timer1 = new System.Windows.Forms.Timer(this.components);
-			this.lbCanvascursor = new System.Windows.Forms.Label();
-			this.comboCanvasCursor = new System.Windows.Forms.ComboBox();
-			this.tabControl1 = new System.Windows.Forms.TabControl();
+
+            // General Tab Declarations
+            this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.tabControl1 = new System.Windows.Forms.TabControl();
 			this.tabPage1 = new System.Windows.Forms.TabPage();
-			this.lbLanguage = new System.Windows.Forms.Label();
-			this.pictureBox1 = new System.Windows.Forms.PictureBox();
-			this.comboLanguage = new System.Windows.Forms.ComboBox();
-			this.cbInkVisibleEnabled = new System.Windows.Forms.CheckBox();
-			this.cbPanEnabled = new System.Windows.Forms.CheckBox();
-			this.cbAllowDragging = new System.Windows.Forms.CheckBox();
-			this.tabPage2 = new System.Windows.Forms.TabPage();
-			this.tabPage3 = new System.Windows.Forms.TabPage();
+            this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.tabPage3 = new System.Windows.Forms.TabPage();
+
+			// Tab 3(Hotkeys)
 			this.cbAllowHotkeyInPointer = new System.Windows.Forms.CheckBox();
 			this.lbHkInkVisible = new System.Windows.Forms.Label();
 			this.lbHkSnapshot = new System.Windows.Forms.Label();
@@ -87,6 +102,7 @@
 			this.hiUndo = new gInkPlus.HotkeyInputBox();
 			this.hiEraser = new gInkPlus.HotkeyInputBox();
 			this.hiGlobal = new gInkPlus.HotkeyInputBox();
+
 			this.tabControl1.SuspendLayout();
 			this.tabPage1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -95,6 +111,7 @@
 
 			// Modified by mwtoolz- Re-arranging code for readability
 
+			//=== TAB 1 TOOLBAR CHECKBOXES ===
             // 
             // pictureBox1
             // 
@@ -143,10 +160,34 @@
             this.cbPointerEnabled.UseVisualStyleBackColor = true;
             this.cbPointerEnabled.CheckedChanged += new System.EventHandler(this.cbPointerEnabled_CheckedChanged);
 
-			// 
-			// cbSnapEnabled
-			// 
-			this.cbSnapEnabled.AutoSize = true;
+            // 
+            // cbWidthEnabled
+            // 
+            this.cbWidthEnabled.AutoSize = true;
+            this.cbWidthEnabled.Location = new System.Drawing.Point(333, 128);
+            this.cbWidthEnabled.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cbWidthEnabled.Name = "cbWidthEnabled";
+            this.cbWidthEnabled.Size = new System.Drawing.Size(22, 21);
+            this.cbWidthEnabled.TabIndex = 0;
+            this.cbWidthEnabled.UseVisualStyleBackColor = true;
+            this.cbWidthEnabled.CheckedChanged += new System.EventHandler(this.cbWidthEnabled_CheckedChanged);
+
+            // 
+            // cbInkVisibleEnabled
+            // 
+            this.cbInkVisibleEnabled.AutoSize = true;
+            this.cbInkVisibleEnabled.Location = new System.Drawing.Point(412, 126);
+            this.cbInkVisibleEnabled.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cbInkVisibleEnabled.Name = "cbInkVisibleEnabled";
+            this.cbInkVisibleEnabled.Size = new System.Drawing.Size(22, 21);
+            this.cbInkVisibleEnabled.TabIndex = 0;
+            this.cbInkVisibleEnabled.UseVisualStyleBackColor = true;
+            this.cbInkVisibleEnabled.CheckedChanged += new System.EventHandler(this.cbInkVisibleEnabled_CheckedChanged);
+
+            // 
+            // cbSnapEnabled
+            // 
+            this.cbSnapEnabled.AutoSize = true;
 			this.cbSnapEnabled.Location = new System.Drawing.Point(488, 126);
 			this.cbSnapEnabled.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.cbSnapEnabled.Name = "cbSnapEnabled";
@@ -176,21 +217,93 @@
 			this.cbClearEnabled.TabIndex = 0;
 			this.cbClearEnabled.UseVisualStyleBackColor = true;
 			this.cbClearEnabled.CheckedChanged += new System.EventHandler(this.cbClearEnabled_CheckedChanged);
-			// 
-			// cbWidthEnabled
-			// 
-			this.cbWidthEnabled.AutoSize = true;
-			this.cbWidthEnabled.Location = new System.Drawing.Point(333, 128);
-			this.cbWidthEnabled.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.cbWidthEnabled.Name = "cbWidthEnabled";
-			this.cbWidthEnabled.Size = new System.Drawing.Size(22, 21);
-			this.cbWidthEnabled.TabIndex = 0;
-			this.cbWidthEnabled.UseVisualStyleBackColor = true;
-			this.cbWidthEnabled.CheckedChanged += new System.EventHandler(this.cbWidthEnabled_CheckedChanged);
-			// 
-			// cbWhiteIcon
-			// 
-			this.cbWhiteIcon.AutoSize = true;
+
+            //=== END OF TAB 1 TOOLBAR CHECKBOXES ===
+
+            //=== TAB 1 BOTTOM HALF ===
+
+            // 
+            // lbLanguage
+            // 
+            this.lbLanguage.AutoSize = true;
+            this.lbLanguage.Location = new System.Drawing.Point(14, 200);
+            this.lbLanguage.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbLanguage.Name = "lbLanguage";
+            this.lbLanguage.Size = new System.Drawing.Size(81, 20);
+            this.lbLanguage.TabIndex = 8;
+            this.lbLanguage.Text = "Language";
+            // 
+            // comboLanguage
+            // 
+            this.comboLanguage.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboLanguage.FormattingEnabled = true;
+            this.comboLanguage.Location = new System.Drawing.Point(266, 195);
+            this.comboLanguage.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.comboLanguage.Name = "comboLanguage";
+            this.comboLanguage.Size = new System.Drawing.Size(376, 28);
+            this.comboLanguage.TabIndex = 6;
+            this.comboLanguage.SelectedIndexChanged += new System.EventHandler(this.comboLanguage_SelectedIndexChanged);
+
+            // 
+            // lbCanvascursor
+            // 
+            this.lbCanvascursor.AutoSize = true;
+            this.lbCanvascursor.Location = new System.Drawing.Point(14, 257);
+            this.lbCanvascursor.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbCanvascursor.Name = "lbCanvascursor";
+            this.lbCanvascursor.Size = new System.Drawing.Size(110, 20);
+            this.lbCanvascursor.TabIndex = 5;
+            this.lbCanvascursor.Text = "Canvas cursor";
+            // 
+            // comboCanvasCursor
+            // 
+            this.comboCanvasCursor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboCanvasCursor.FormattingEnabled = true;
+            this.comboCanvasCursor.Items.AddRange(new object[] {
+            "Arrow",
+            "Pen tip"});
+            this.comboCanvasCursor.Location = new System.Drawing.Point(266, 249);
+            this.comboCanvasCursor.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.comboCanvasCursor.Name = "comboCanvasCursor";
+            this.comboCanvasCursor.Size = new System.Drawing.Size(376, 28);
+            this.comboCanvasCursor.TabIndex = 6;
+            this.comboCanvasCursor.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
+
+            // 
+            // tbSnapPath
+            // 
+            this.tbSnapPath.Location = new System.Drawing.Point(266, 303);
+            this.tbSnapPath.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.tbSnapPath.Name = "tbSnapPath";
+            this.tbSnapPath.Size = new System.Drawing.Size(376, 26);
+            this.tbSnapPath.TabIndex = 1;
+            this.tbSnapPath.ModifiedChanged += new System.EventHandler(this.tbSnapPath_ModifiedChanged);
+            // 
+            // lbSnapshotsavepath
+            // 
+            this.lbSnapshotsavepath.AutoSize = true;
+            this.lbSnapshotsavepath.Location = new System.Drawing.Point(12, 311);
+            this.lbSnapshotsavepath.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbSnapshotsavepath.Name = "lbSnapshotsavepath";
+            this.lbSnapshotsavepath.Size = new System.Drawing.Size(151, 20);
+            this.lbSnapshotsavepath.TabIndex = 2;
+            this.lbSnapshotsavepath.Text = "Snapshot save path";
+            // 
+            // btSnapPath
+            // 
+            this.btSnapPath.Location = new System.Drawing.Point(652, 302);
+            this.btSnapPath.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btSnapPath.Name = "btSnapPath";
+            this.btSnapPath.Size = new System.Drawing.Size(46, 35);
+            this.btSnapPath.TabIndex = 3;
+            this.btSnapPath.Text = "...";
+            this.btSnapPath.UseVisualStyleBackColor = true;
+            this.btSnapPath.Click += new System.EventHandler(this.btSnapPath_Click);
+
+            // 
+            // cbWhiteIcon
+            // 
+            this.cbWhiteIcon.AutoSize = true;
 			this.cbWhiteIcon.Location = new System.Drawing.Point(16, 366);
 			this.cbWhiteIcon.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.cbWhiteIcon.Name = "cbWhiteIcon";
@@ -199,76 +312,40 @@
 			this.cbWhiteIcon.Text = "Use white tray icon";
 			this.cbWhiteIcon.UseVisualStyleBackColor = true;
 			this.cbWhiteIcon.CheckedChanged += new System.EventHandler(this.cbWhiteIcon_CheckedChanged);
-			// 
-			// tbSnapPath
-			// 
-			this.tbSnapPath.Location = new System.Drawing.Point(266, 303);
-			this.tbSnapPath.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.tbSnapPath.Name = "tbSnapPath";
-			this.tbSnapPath.Size = new System.Drawing.Size(376, 26);
-			this.tbSnapPath.TabIndex = 1;
-			this.tbSnapPath.ModifiedChanged += new System.EventHandler(this.tbSnapPath_ModifiedChanged);
-			// 
-			// lbSnapshotsavepath
-			// 
-			this.lbSnapshotsavepath.AutoSize = true;
-			this.lbSnapshotsavepath.Location = new System.Drawing.Point(12, 311);
-			this.lbSnapshotsavepath.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-			this.lbSnapshotsavepath.Name = "lbSnapshotsavepath";
-			this.lbSnapshotsavepath.Size = new System.Drawing.Size(151, 20);
-			this.lbSnapshotsavepath.TabIndex = 2;
-			this.lbSnapshotsavepath.Text = "Snapshot save path";
-			// 
-			// btSnapPath
-			// 
-			this.btSnapPath.Location = new System.Drawing.Point(652, 302);
-			this.btSnapPath.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.btSnapPath.Name = "btSnapPath";
-			this.btSnapPath.Size = new System.Drawing.Size(46, 35);
-			this.btSnapPath.TabIndex = 3;
-			this.btSnapPath.Text = "...";
-			this.btSnapPath.UseVisualStyleBackColor = true;
-			this.btSnapPath.Click += new System.EventHandler(this.btSnapPath_Click);
-			// 
-			// lbNote
-			// 
-			this.lbNote.AutoSize = true;
+
+            // 
+            // cbAllowDragging
+            // 
+            this.cbAllowDragging.AutoSize = true;
+            this.cbAllowDragging.Location = new System.Drawing.Point(16, 412);
+            this.cbAllowDragging.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cbAllowDragging.Name = "cbAllowDragging";
+            this.cbAllowDragging.Size = new System.Drawing.Size(295, 24);
+            this.cbAllowDragging.TabIndex = 0;
+            this.cbAllowDragging.Text = "Allow dragging toolbar (experimental)";
+            this.cbAllowDragging.UseVisualStyleBackColor = true;
+            this.cbAllowDragging.CheckedChanged += new System.EventHandler(this.cbAllowDragging_CheckedChanged);
+
+            // 
+            // lbNote
+            // 
+            this.lbNote.AutoSize = true;
 			this.lbNote.Location = new System.Drawing.Point(14, 491);
 			this.lbNote.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
 			this.lbNote.Name = "lbNote";
 			this.lbNote.Size = new System.Drawing.Size(464, 20);
 			this.lbNote.TabIndex = 4;
 			this.lbNote.Text = "Note: pen width panel overides each individual pen width settings";
-			// 
-			// timer1
-			// 
-			this.timer1.Enabled = true;
+
+            //=== END OF TAB 1 ===
+
+            // 
+            // timer1
+            // 
+            this.timer1.Enabled = true;
 			this.timer1.Interval = 50;
 			this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
-			// 
-			// lbCanvascursor
-			// 
-			this.lbCanvascursor.AutoSize = true;
-			this.lbCanvascursor.Location = new System.Drawing.Point(14, 257);
-			this.lbCanvascursor.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-			this.lbCanvascursor.Name = "lbCanvascursor";
-			this.lbCanvascursor.Size = new System.Drawing.Size(110, 20);
-			this.lbCanvascursor.TabIndex = 5;
-			this.lbCanvascursor.Text = "Canvas cursor";
-			// 
-			// comboCanvasCursor
-			// 
-			this.comboCanvasCursor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-			this.comboCanvasCursor.FormattingEnabled = true;
-			this.comboCanvasCursor.Items.AddRange(new object[] {
-            "Arrow",
-            "Pen tip"});
-			this.comboCanvasCursor.Location = new System.Drawing.Point(266, 249);
-			this.comboCanvasCursor.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.comboCanvasCursor.Name = "comboCanvasCursor";
-			this.comboCanvasCursor.Size = new System.Drawing.Size(376, 28);
-			this.comboCanvasCursor.TabIndex = 6;
-			this.comboCanvasCursor.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
+			
 			// 
 			// tabControl1
 			// 
@@ -311,52 +388,7 @@
 			this.tabPage1.Size = new System.Drawing.Size(1420, 672);
 			this.tabPage1.TabIndex = 0;
 			this.tabPage1.Text = "General";
-			// 
-			// lbLanguage
-			// 
-			this.lbLanguage.AutoSize = true;
-			this.lbLanguage.Location = new System.Drawing.Point(14, 200);
-			this.lbLanguage.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-			this.lbLanguage.Name = "lbLanguage";
-			this.lbLanguage.Size = new System.Drawing.Size(81, 20);
-			this.lbLanguage.TabIndex = 8;
-			this.lbLanguage.Text = "Language";
 		
-			// 
-			// comboLanguage
-			// 
-			this.comboLanguage.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-			this.comboLanguage.FormattingEnabled = true;
-			this.comboLanguage.Location = new System.Drawing.Point(266, 195);
-			this.comboLanguage.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.comboLanguage.Name = "comboLanguage";
-			this.comboLanguage.Size = new System.Drawing.Size(376, 28);
-			this.comboLanguage.TabIndex = 6;
-			this.comboLanguage.SelectedIndexChanged += new System.EventHandler(this.comboLanguage_SelectedIndexChanged);
-			// 
-			// cbInkVisibleEnabled
-			// 
-			this.cbInkVisibleEnabled.AutoSize = true;
-			this.cbInkVisibleEnabled.Location = new System.Drawing.Point(412, 126);
-			this.cbInkVisibleEnabled.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.cbInkVisibleEnabled.Name = "cbInkVisibleEnabled";
-			this.cbInkVisibleEnabled.Size = new System.Drawing.Size(22, 21);
-			this.cbInkVisibleEnabled.TabIndex = 0;
-			this.cbInkVisibleEnabled.UseVisualStyleBackColor = true;
-			this.cbInkVisibleEnabled.CheckedChanged += new System.EventHandler(this.cbInkVisibleEnabled_CheckedChanged);
-		
-			// 
-			// cbAllowDragging
-			// 
-			this.cbAllowDragging.AutoSize = true;
-			this.cbAllowDragging.Location = new System.Drawing.Point(16, 412);
-			this.cbAllowDragging.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-			this.cbAllowDragging.Name = "cbAllowDragging";
-			this.cbAllowDragging.Size = new System.Drawing.Size(295, 24);
-			this.cbAllowDragging.TabIndex = 0;
-			this.cbAllowDragging.Text = "Allow dragging toolbar (experimental)";
-			this.cbAllowDragging.UseVisualStyleBackColor = true;
-			this.cbAllowDragging.CheckedChanged += new System.EventHandler(this.cbAllowDragging_CheckedChanged);
 			// 
 			// tabPage2 (Pens)
 			// 
