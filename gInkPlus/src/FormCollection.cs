@@ -600,6 +600,7 @@ namespace gInkPlus
                         {
                             // Update existing text object
                             Root.EditingTextObject.Text = text;
+                            Root.EditingTextObject.Color = IC?.DefaultDrawingAttributes?.Color ?? Color.Black;
                             Root.EditingTextObject = null;
                         }
                         else
@@ -610,8 +611,8 @@ namespace gInkPlus
 								Text = text,
 								Location = location,
 								Font = Root.DefaultTextFont,
-								Color = IC.DefaultDrawingAttributes.Color,
-								// Color = IC?.DefaultDrawingAttributes?.Color ?? Color.Black,
+								// Color = IC.DefaultDrawingAttributes.Color,
+								Color = IC?.DefaultDrawingAttributes?.Color ?? Color.Black,
 								Transparency = 0
 							});
                         }
@@ -647,7 +648,7 @@ namespace gInkPlus
                     Root.TextInputForm.BeginTextInput(
                         selectedText.Location,
                         selectedText.Text,
-                        selectedText.Color);
+                        IC.DefaultDrawingAttributes.Color);
                 }
                 else
                 {
