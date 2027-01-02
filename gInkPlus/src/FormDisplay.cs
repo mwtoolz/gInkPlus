@@ -462,16 +462,6 @@ namespace gInkPlus
                         // Draw using the measured dimensions
                         g.DrawString(textObject.Text, textObject.Font,brush,new RectangleF(location.X,location.Y, textSize.Width,textSize.Height),format);
 
-                        // old code
-                        /*
-                        g.DrawString(
-                            textObject.Text,
-                            textObject.Font,
-                            brush,
-                            new RectangleF(location.X, location.Y, 700, 1000),
-                            format);
-						*/
-
                     }
                 }
             }
@@ -839,7 +829,7 @@ namespace gInkPlus
 			}
 
             // Added by mwtoolz- SelectMove tool
-            // Select/Move tool
+            // Select/Move tool			
             else if (Root.SelectMoveMode && Root.FormCollection.IsSelectMoveDragging)
             {
                 Debug.WriteLine($"timer1_Tick: in Root.SelectMoveMode && Root.FormCollection..");
@@ -854,6 +844,7 @@ namespace gInkPlus
 					
                 }
             }
+			
 
             else if (Root.FormCollection.IC.CollectingInk && Root.EraserMode == false && Root.InkVisible)
 			{
@@ -863,8 +854,8 @@ namespace gInkPlus
 				//UpdateFormDisplay();	
 
 				// Added by mwtoolz- Shape tools
-				// 1. DEFAULT STROKE RENDERING (Only runs when there ARE existing strokes and we are NOT drawing or moving shapes)
-				if (Root.FormCollection.IC.Ink.Strokes.Count > 0 && !Root.IsShapeMode && !Root.SelectMoveMode)	
+				// 1. DEFAULT STROKE RENDERING (Only runs when there ARE existing strokes and NOT drawing,moving shapes and creating text)
+				if (Root.FormCollection.IC.Ink.Strokes.Count > 0 && !Root.IsShapeMode && !Root.TextMode && !Root.SelectMoveMode)	
 				{
 
                     Debug.WriteLine($"timer1_Tick: Running Default Stroke Rendering...");

@@ -461,15 +461,7 @@ namespace gInkPlus
             // check whether it is just a dot
 			Debug.WriteLine($"IC_Stroke -> PacketCount: {e.Stroke.PacketCount}");
             Debug.WriteLine($"IC_Stroke -> HasStrokeMovement: {Root.FormDisplay.HasStrokeMovement(e.Stroke)}");
-
-            // Added by mwtoolz
-            // Discard unwanted native stroke in SelectMove Mode
-            if (Root.SelectMoveMode)
-            {
-                IC.Ink.DeleteStroke(e.Stroke);
-                return;
-            }
-
+			          
             // Delete unwanted native strokes
             if (!Root.FormDisplay.HasStrokeMovement(e.Stroke))
             {
@@ -478,13 +470,6 @@ namespace gInkPlus
                 IC.Ink.DeleteStroke(e.Stroke);
                 SkipNextUndoSnapshot = true;
                 Debug.WriteLine("IC_Stroke - Setting SkipNextUndoSnapshot to true!");
-                return;
-            }
-
-            // Discard unwanted native stroke in TextMode
-            if (Root.TextMode)
-            {
-                IC.Ink.DeleteStroke(e.Stroke);
                 return;
             }
 
@@ -844,14 +829,22 @@ namespace gInkPlus
             SkipNextUndoSnapshot = false;
             Debug.WriteLine($"IC_MouseUp: skipThisUndoSnapshot = {skipThisUndoSnapshot}");
             Debug.WriteLine("IC_MouseUp: Setting SkipNextUndoSnapshot to false!");
-            
-			// Added by mwtoolz- SelectMove tool
+
+            // Added by mwtoolz- SelectMove tool
             if (Root.SelectMoveMode)
             {
-                Debug.WriteLine($"SelectMove MouseUp: CollectingInk={IC.CollectingInk}, " +$"Strokes={IC.Ink.Strokes.Count}");
+                Debug.WriteLine($"SelectMove MouseUp: CollectingInk={IC.CollectingInk}, " +
+                    $"Strokes={IC.Ink.Strokes.Count}");
+
+                // Save undo snapshot after completing the movement
+                if (HasMovedSelectedObject)
+                {
+                    SaveUndoStrokes();
+                }
+
                 IsMovingSelectedObject = false;
                 HasMovedSelectedObject = false;
-           
+
                 e.Cancel = true;
                 return;
             }
@@ -1244,7 +1237,7 @@ namespace gInkPlus
             // Save undo snapshot before the first movement
             if (!HasMovedSelectedObject)
             {
-                SaveUndoStrokes();
+                // SaveUndoStrokes();
                 HasMovedSelectedObject = true;
             }
 
@@ -1354,7 +1347,8 @@ namespace gInkPlus
 				btText.Image = image_text_act;
 				Root.TextMode = true;
                 SetCanvasCursor();
-                SetFullInputArea();
+                // Workaround to prevent ink collection
+                SetInkInputRectangle(new Rectangle(0, 0, 1, 1));
             }
 
             // Oval Filled Tool
