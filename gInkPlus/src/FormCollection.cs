@@ -36,11 +36,15 @@ namespace gInkPlus
 		public Bitmap image_text, image_text_act;
 		public Bitmap image_select_move, image_select_move_act;
         private bool SkipNextUndoSnapshot = false;
+
         // Select/Move tool tracking
         private bool IsMovingSelectedObject = false;
         private bool HasMovedSelectedObject = false;
         public bool IsSelectMoveDragging => IsMovingSelectedObject;
         private Point LastMoveScreenPoint;
+
+        // Filled-shape eraser tracking
+        public bool HasErasedFilledShape = false;
 
 
         // ===
@@ -477,7 +481,7 @@ namespace gInkPlus
             // Discard the unwanted native freehand stroke in ShapeMode
             if (Root.IsShapeMode && Root.FormDisplay.IsDrawingGeometricShape)
 			{
-                Debug.WriteLine($"IC_Stroke- Deleting Stroke!");
+                Debug.WriteLine($"IC_Stroke- Deleting Unwanted Shape Stroke.");
                 IC.Ink.DeleteStroke(e.Stroke);
                 Debug.WriteLine($"IC_Stroke- After delete: Count={IC.Ink.Strokes.Count}");
                 return;
@@ -847,6 +851,14 @@ namespace gInkPlus
             Debug.WriteLine($"IC_MouseUp: skipThisUndoSnapshot = {skipThisUndoSnapshot}");
             Debug.WriteLine("IC_MouseUp: Setting SkipNextUndoSnapshot to false!");
 
+            // Filled-shape eraser undo
+            if (Root.EraserMode && HasErasedFilledShape)
+            {
+                Debug.WriteLine($"SaveUndoStrokes called by: IC_MouseUp- HasErasedFilledShape");
+                SaveUndoStrokes();
+                HasErasedFilledShape = false;
+            }
+
             // Added by mwtoolz- SelectMove tool
             if (Root.SelectMoveMode)
             {
@@ -856,6 +868,7 @@ namespace gInkPlus
                 // Save undo snapshot after completing the movement
                 if (HasMovedSelectedObject)
                 {
+                    Debug.WriteLine($"SaveUndoStrokes called by: IC_MouseUp- SelectMoveMode");
                     SaveUndoStrokes();
                 }
 
@@ -1244,9 +1257,16 @@ namespace gInkPlus
         {
             Point clickLocation = PointToClient(screenLocation);
 
-            foreach (Stroke stroke in IC.Ink.Strokes)
-            {
-                if (!stroke.ExtendedProperties.DoesPropertyExist(Root.FilledShapeGuid))
+			// Old code
+			//foreach (Stroke stroke in IC.Ink.Strokes)
+			//{
+
+			// Search in reverse order so the topmost shape is checked first
+			for (int i = IC.Ink.Strokes.Count - 1; i >= 0; i--)
+			{
+				Stroke stroke = IC.Ink.Strokes[i];
+
+				if (!stroke.ExtendedProperties.DoesPropertyExist(Root.FilledShapeGuid))
                     continue;
 
                 // Get the shape's points in Ink Space
