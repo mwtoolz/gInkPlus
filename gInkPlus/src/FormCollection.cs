@@ -1395,8 +1395,8 @@ namespace gInkPlus
 				{					
                     if (enter)
 					{
-						IC.EditingMode = InkOverlayEditingMode.Delete;
-						Root.EraserMode = true;
+                        IC.EditingMode = InkOverlayEditingMode.Delete;
+                        Root.EraserMode = true;
 					}
 					else
 					{
@@ -1548,19 +1548,21 @@ namespace gInkPlus
 			}
 			else if (pen == Root.Tool.Eraser)
 			{
-				if (this.Cursor != System.Windows.Forms.Cursors.Default)
-					this.Cursor = System.Windows.Forms.Cursors.Default;
 
-				// Activate Eraser tool
-				btEraser.Image = image_eraser_act;
+                // Modified by mwtoolz
+                this.Cursor = System.Windows.Forms.Cursors.Default;
+
+                // Activate Eraser tool
+                btEraser.Image = image_eraser_act;
 				EnterEraserMode(true);
 
 				// Modified by mwtoolz- set cursor
 				// Set Cursor
 				SetCanvasCursor();
-				SetFullInputArea();
+				// Eraser mode require this
+                SetFullInputArea();
 
-			}
+            }
 			else if (pen >= 0)
 			{
 				if (this.Cursor != System.Windows.Forms.Cursors.Default) this.Cursor = System.Windows.Forms.Cursors.Default;

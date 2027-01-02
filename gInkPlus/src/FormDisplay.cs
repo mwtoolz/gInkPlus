@@ -1218,8 +1218,11 @@ namespace gInkPlus
                         Debug.WriteLine("timer1_Tick: EraserMode- Removing selected shape.");
 
                         int beforeCount = Root.FormCollection.IC.Ink.Strokes.Count;
+                        Debug.WriteLine($"EditingMode before deletion: {Root.FormCollection.IC.EditingMode}");
 
                         Root.FormCollection.IC.Ink.DeleteStroke(selectedShape);
+
+                        Debug.WriteLine($"EditingMode after deletion: {Root.FormCollection.IC.EditingMode}");
 
                         Root.FormCollection.HasErasedFilledShape = true;
 
